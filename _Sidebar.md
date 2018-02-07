@@ -25,6 +25,11 @@
 - [Roadmap](Roadmap)
 - [Releases](https://github.com/Microsoft/botbuilder-js/releases)
 
+### Other Languages
+- [botbuilder-dotnet](https://github.com/Microsoft/botbuilder-dotnet)
+- [botbuilder-python](https://github.com/Microsoft/botbuilder-python)
+- [botbuilder-java](https://github.com/Microsoft/botbuilder-java)
+
 ### Tools and Services
 - [Bot Framework Portal](https://dev.botframework.com/)
 - [Bot Framework Emulator](https://docs.microsoft.com/en-us/bot-framework/bot-service-debug-emulator) - ([download](https://github.com/Microsoft/BotFramework-Emulator/releases))
