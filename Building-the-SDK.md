@@ -16,6 +16,7 @@ cd botbuilder-js
 Install [Lerna](https://lernajs.io/) and dev dependencies:
 
 ```bash
+npm install --global lerna
 npm install --global typescript
 npm install --global mocha
 npm install
