@@ -13,5 +13,9 @@
 - [botbuilder-choices](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-choices/README.md)
 - [botbuilder-node](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-node/README.md)
 
+### News
+- [Roadmap](Roadmap)
+- [Release Notes]()
+
 ### FAQs
 - [FAQ](FAQ)
