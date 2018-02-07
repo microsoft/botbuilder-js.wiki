@@ -3,13 +3,11 @@ The Bot Builder SDK takes a layered approach to bot development. A small core pr
 > jump to: [Activity Adapters](#Activity-Adapters) - [Conversation Managers](#Conversation-Managers) - [Intent and Entity Recognizers](#Intent-and-Entity-Recognizers) - [Memory and Storage](#Memory-and-Storage) - [Middleware](#Middleware) - [Other Services](#Other-Services)
 
 ## Activity Adapters
-Activity Adapters connect your bot to popular chat clients and services like the [Microsoft Bot Framework](https://dev.botframework.com/).
 
 - **botbuilder-services** - Contains a `BotFrameworkAdapter` class for connecting to the [Microsoft Bot Framework](https://dev.botframework.com/) and the [Bot Framework Emulator](https://github.com/Microsoft/BotFramework-Emulator).
 - **botbuilder-node** - Contains a `ConsoleAdapter` class for chatting with a user from the command line via a console window.
 
 ## Conversation Managers
-The core SDK has no opinion about how a bot manages conversations with a user. Choose from one of the conversation managers below or just roll your own!
 
 ## Intent and Entity Recognizers
 
