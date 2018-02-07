@@ -7,6 +7,7 @@
 
 ### Bot Building Basics
 - [Overview](Overview)
+- [Prompting Users](Prompting-Users)
 
 ### Reference Docs
 - [botbuilder](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder/README.md)
