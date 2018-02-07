@@ -19,7 +19,7 @@
 
 ### Tools and Services
 - [Bot Framework Portal](https://dev.botframework.com/)
-- [Bot Framework Emulator](https://docs.microsoft.com/en-us/bot-framework/bot-service-debug-emulator) - [Download](https://github.com/Microsoft/BotFramework-Emulator/releases)
+- [Bot Framework Emulator](https://docs.microsoft.com/en-us/bot-framework/bot-service-debug-emulator) - ([download](https://github.com/Microsoft/BotFramework-Emulator/releases))
 - [LUIS](https://www.luis.ai/home)
 - [QnA Maker](https://qnamaker.ai/)
 
