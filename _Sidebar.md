@@ -7,6 +7,7 @@
 
 ### Bot Building Basics
 - [Overview](Overview)
+- [Sending Cards and Attachments](#Sending-Cards-and-Attachments)
 - [Prompting Users](Prompting-Users)
 - [Proactive Messaging](Proactive-Messaging)
 - [Creating Middleware](Creating-Middleware)
