@@ -1,0 +1,39 @@
+
+In order to build the SDK, ensure that you have [Git](https://git-scm.com/downloads) and [Node.js](https://nodejs.org/en/) installed.
+
+Clone a copy of the repo:
+
+```bash
+git clone https://github.com/Microsoft/botbuilder-js.git
+```
+
+Change to the SDK's directory:
+
+```bash
+cd botbuilder-js
+```
+
+Install [Lerna](https://lernajs.io/) and dev dependencies:
+
+```bash
+npm install --global typescript
+npm install --global mocha
+npm install
+```
+
+Run lerna bootstrap:
+
+```bash
+lerna bootstrap --hoist
+```
+
+Run any of the following scripts to build and test:
+
+```
+lerna run build       # Build all of the SDK packages.
+lerna run clean       # Delete all built files for SDK packages.
+lerna run test        # Execute all unit tests for SDK packages.
+lerna run build-docs  # Generate all documentation for SDK packages.    
+```
+
+The `prep-test.cmd` command is run to install test keys and start the [Azure Storage Emulator](https://docs.microsoft.com/en-us/azure/storage/common/storage-use-emulator) if its installed. Any unit tests needing test keys or the storage emulator are designed to be skipped if their dependencies are missing so most developers won't need to worry about running this command. 
