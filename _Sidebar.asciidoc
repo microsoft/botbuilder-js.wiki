@@ -1,2 +1,3 @@
-# FAQs
+## FAQs
+
 - [FAQ](FAQ)
