@@ -2,7 +2,7 @@ This repository contains code for the JavaScript version of the [Microsoft Bot B
 
 ## Getting Started
 
-The v4 SDK consists of a series of [packages](/libraries) which can be installed from NPM using a special `@preview` tag. To get started first initialize the package for your v4 bot:
+The v4 SDK consists of a series of [packages](https://github.com/Microsoft/botbuilder-js/libraries) which can be installed from NPM using a special `@preview` tag. To get started first initialize the package for your v4 bot:
 
 ```bash
 md myBot
