@@ -15,7 +15,13 @@
 
 ### News
 - [Roadmap](Roadmap)
-- [Release Notes]()
+- [Releases](https://github.com/Microsoft/botbuilder-js/releases)
+
+### Tools and Services
+- [Bot Framework Portal](https://dev.botframework.com/)
+- [Bot Framework Emulator](https://docs.microsoft.com/en-us/bot-framework/bot-service-debug-emulator) - [Download](https://github.com/Microsoft/BotFramework-Emulator/releases)
+- [LUIS](https://www.luis.ai/home)
+- [QnA Maker](https://qnamaker.ai/)
 
 ### FAQs
 - [FAQ](FAQ)
