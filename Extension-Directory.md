@@ -1,4 +1,4 @@
-The Bot Builder SDK takes a layered approach to bot development. A small core provides orchestration logic to manage the flow of activities (messages) into and out of your bot. The components below can be layered on top of this core to help bring your bot to life.
+The Bot Builder SDK takes a layered approach to bot development. A small core provides orchestration logic to manage the flow of activities (messages) into and out of your bot. The components below can be layered on top of this core to help bring your bot to life. If you've created an extension you'd like listed, just file a [new issue](https://github.com/Microsoft/botbuilder-js/issues/new) asking us to add your extension to the directory.
 
 > jump to: [Adapters](#adapters) - [Analytics](#analytics) - [Conversation](#conversation) - [Language Generation](#language-generation) - [Language Understanding](#language-understanding) - [Memory](#memory) - [Middleware](#middleware) - [Other](#other)
 
