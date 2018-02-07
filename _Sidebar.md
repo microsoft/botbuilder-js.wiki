@@ -3,6 +3,7 @@
 ## Bot Builder JS
 - [Home](Home)
 - [Getting Started](#getting-started)
+- [Building](#building)
 
 ### Reference Docs
 - [botbuilder](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder/README.md)
