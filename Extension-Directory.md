@@ -1,5 +1,7 @@
 The Bot Builder SDK takes a layered approach to bot development. A small core provides orchestration logic to manage the flow of activities (messages) into and out of your bot. The components below can be layered on top of this core to help bring your bot to life.
 
+> jump to: [Activity Adapters](#Activity-Adapters) - [Conversation Managers](#Conversation-Managers) - [Intent and Entity Recognizers](#Intent-and-Entity-Recognizers) - [Memory and Storage](#Memory-and-Storage) - [Middleware](#Middleware) - [Other Services](#Other-Services)
+
 ## Activity Adapters
 Activity Adapters connect your bot to popular chat clients and services like the [Microsoft Bot Framework](https://dev.botframework.com/).
 
