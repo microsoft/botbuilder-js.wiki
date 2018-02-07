@@ -1,4 +1,11 @@
-While the v4 SDK no longer includes a built-in prompt system, a couple of helper packages are provided that make it pretty easy to ask the user questions. Use npm to add these libraries to your bots package.json file:
+While the v4 SDK no longer includes a built-in prompt system, a couple of helper packages are provided that make it pretty easy to ask the user questions. 
+
+- [Installing Packages](#installing-packages)
+- [Asking Questions](#asking-questions)
+- [Recognizing Numbers](#recognizing-numbers)
+
+### Installing Packages
+Use npm to add these libraries to your bots package.json file:
 
 ```bash
 npm install --save @microsoft/recognizers-text-suite@preview
