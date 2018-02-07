@@ -2,8 +2,8 @@
 
 ## Bot Builder JS
 - [Home](Home)
-- [Getting Started](#getting-started)
-- [Building the SDK](#building)
+- [Getting Started](Home#getting-started)
+- [Building the SDK](Building-the-SDK)
 
 ### Bot Building Basics
 - [Overview](Overview)
