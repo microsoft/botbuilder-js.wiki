@@ -1,14 +1,18 @@
+Microsoft provides a couple of rich services which can use to make your bot richer. You can easily add rich Language Understanding to your bot using the [LUIS](https://www.luis.ai/home) service or add simple question and answer support to your bot using the [QnA Maker](https://qnamaker.ai/) service.
+
+- [Installing Packages](#installing-packages)
 - [Using LUIS](#using-luis)
 - [Using QnA Maker](#using-qna-maker)
 
-## Using LUIS
-You can easily add rich Language Understanding to your bot using the [LUIS](https://www.luis.ai/home) service and the new [botbuilder-ai](/Microsoft/botbuilder-js/tree/master/doc/botbuilder-aiai/README.md) package. First add the package to your bots package.json file using:
+### Installing Packages
+Either of these services can be added to your bot using the [botbuilder-ai](/Microsoft/botbuilder-js/tree/master/doc/botbuilder-ai/README.md) package. You can add this package to your project via npm:
 
 ```bash
 npm install --save botbuilder-ai@preview
 ```
 
-Next require/import in the [LuisRecognizer](/Microsoft/botbuilder-js/tree/master/doc/botbuilder-aiai/classes/botbuilder_ai.luisrecognizer.md) class and create an instance bound to your model:
+## Using LUIS
+First require/import in the [LuisRecognizer](/Microsoft/botbuilder-js/tree/master/doc/botbuilder-ai/classes/botbuilder_ai.luisrecognizer.md) class and create an instance bound to your model:
 
 ```JavaScript
 const { LuisRecognizer } = require('botbuilder-ai');
@@ -34,7 +38,7 @@ const bot = new Bot(adapter)
     });
 ```
 
-You can also call the models [recognize()](/Microsoft/botbuilder-js/tree/master/doc/botbuilder-aiai/classes/botbuilder_ai.luisrecognizer.md#recognize) method directly from within your bots `onReceive()` to work with the full set of returned intents:
+You can also call the models [recognize()](/Microsoft/botbuilder-js/tree/master/doc/botbuilder-ai/classes/botbuilder_ai.luisrecognizer.md#recognize) method directly from within your bots `onReceive()` to work with the full set of returned intents:
 
 ```JavaScript
 const bot = new Bot(adapter)
@@ -53,13 +57,7 @@ const bot = new Bot(adapter)
 ```
 
 ## Using QnA Maker
-Add simple question and answer support to your bot using the [QnA Maker](https://qnamaker.ai/) service and the new [botbuilder-ai](/Microsoft/botbuilder-js/tree/master/doc/botbuilder-aiai/README.md) package. First add the package to your bots package.json file using:
-
-```bash
-npm install --save botbuilder-ai@preview
-```
-
-Next require/import in the [QnAMaker](/Microsoft/botbuilder-js/tree/master/doc/botbuilder-aiai/classes/botbuilder_ai.qnamaker.md) class and create an instance bound to your knowledge base:
+First require/import in the [QnAMaker](/Microsoft/botbuilder-js/tree/master/doc/botbuilder-ai/classes/botbuilder_ai.qnamaker.md) class and create an instance bound to your knowledge base:
 
 ```JavaScript
 const { QnAMaker } = require('botbuilder-ai');
