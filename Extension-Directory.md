@@ -1,29 +1,36 @@
 The Bot Builder SDK takes a layered approach to bot development. A small core provides orchestration logic to manage the flow of activities (messages) into and out of your bot. The components below can be layered on top of this core to help bring your bot to life.
 
-> jump to: [Activity Adapters](#Activity-Adapters) - [Conversation Managers](#Conversation-Managers) - [Intent and Entity Recognizers](#Intent-and-Entity-Recognizers) - [Memory and Storage](#Memory-and-Storage) - [Middleware](#Middleware) - [Other Services](#Other-Services)
+> jump to: [Adapters](#Adapters) - [Analytics](#Analytics) - [Conversation](#Conversation) - [Language Generation](#Language-Generation) - [Language Understanding](#Language-Understanding) - [Memory](#Memory) - [Middleware](#Middleware) - [Other](#Other)
 
-## Activity Adapters
+## Adapters
 
-- **botbuilder-services** - Contains a `BotFrameworkAdapter` class for connecting to the [Microsoft Bot Framework](https://dev.botframework.com/) and the [Bot Framework Emulator](https://github.com/Microsoft/BotFramework-Emulator).
-- **botbuilder-node** - Contains a `ConsoleAdapter` class for chatting with a user from the command line via a console window.
+- [botbuilder-services](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-services/README.md) - Contains an adapter for connecting to the Microsoft Bot Framework and the Bot Framework Emulator.
+- [botbuilder-node](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-node/classes/botbuilder_node.consoleadapter.md) - Contains an adapter for chatting with a user from the command line via a console window.
 
-## Conversation Managers
+## Analytics
 
-## Intent and Entity Recognizers
+## Conversation
 
-- **botbuilder-ai** - Contains a `LuisRecognizer` class for calling the [LUIS](https://www.luis.ai/home) service.
+- [botbuilder-ai](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-ai/classes/botbuilder_ai.qnamaker.md) - Contains a class for calling the QnA Maker service.
+
+
+## Language Generation
+
+## Language Understanding
+
+- [botbuilder-ai](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-ai/classes/botbuilder_ai.luisrecognizer.md) - Contains an intent recognizer for calling the LUIS service.
 - [@microsoft/recognizers-text-suite](https://github.com/Microsoft/Recognizers-Text) - A suite of entity recognizers which can be used to recognizes things like dates and numbers in a users reply to a prompt.
 
-## Memory and Storage 
+## Memory 
 
-- **botbuilder-azure** - Contains classes for persisting a bots state to Azure services like [Table Storage](https://azure.microsoft.com/en-us/services/storage/tables/).
-- **botbuilder-node** - Contains a `FileStorage` class for persisting a bots state to disk.
+- [botbuilder-azure](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-azure/README.md) - Contains classes for persisting a bots state to Azure services like Table Storage.
+- [botbuilder-node](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-node/classes/botbuilder_node.filestorage.md) - Contains a storage provider for persisting a bots state to disk.
 
 
 ## Middleware
 
-## Other Services
+## Other
 
-- **botbuilder-ai** - Contains classes for calling Microsoft services like [QnA Maker](https://qnamaker.ai/) and the [Translator Text API](https://azure.microsoft.com/en-us/services/cognitive-services/translator-text-api/).
+- [botbuilder-ai](https://github.com/Microsoft/botbuilder-js/tree/master/doc/botbuilder-ai) - Contains classes for calling Microsoft services like Bing Search and the Translator Text API.
 
 
