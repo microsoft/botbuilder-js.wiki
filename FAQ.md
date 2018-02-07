@@ -1,4 +1,3 @@
-# FAQs
 - [What is the v4 SDK?](#what-is-the-v4-sdk)
 - [Who is this for? Why should I use this SDK?](#who-is-this-for-why-should-i-use-this-sdk)
 - [What can I build with this SDK?](#what-can-i-build-with-this-sdk)
