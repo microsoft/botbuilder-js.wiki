@@ -1,6 +1,6 @@
 The Bot Builder SDK takes a layered approach to bot development. A small core provides orchestration logic to manage the flow of activities (messages) into and out of your bot. The components below can be layered on top of this core to help bring your bot to life.
 
-> jump to: [Adapters](#Adapters) - [Analytics](#Analytics) - [Conversation](#Conversation) - [Language Generation](#Language-Generation) - [Language Understanding](#Language-Understanding) - [Memory](#Memory) - [Middleware](#Middleware) - [Other](#Other)
+> jump to: [Adapters](#adapters) - [Analytics](#analytics) - [Conversation](#conversation) - [Language Generation](#language-generation) - [Language Understanding](#language-understanding) - [Memory](#memory) - [Middleware](#middleware) - [Other](#other)
 
 ## Adapters
 
