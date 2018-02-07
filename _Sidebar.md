@@ -4,6 +4,7 @@
 - [Home](Home)
 - [Getting Started](Home#getting-started)
 - [Building the SDK](Building-the-SDK)
+- [Extension Directory](Extension-Directory)
 
 ### Bot Building Basics
 - [Overview](Overview)
