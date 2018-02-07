@@ -1,5 +1,14 @@
 The v4 SDK has an all new multi-phase middleware system that lets you create rich plugins for your bots as well as other people bots. What can you do in middleware? Just about anything... Every activity coming into or out of your bot flows through middleware. 
 
+- [Overview](#overview)
+- [Implementing contextCreated()](#implementing-contextcreated)
+- [BotContext Lifetime](#botcontext-lifetime)
+- [Implementing receiveActivity()](#implementing-receiveactivity)
+- [Implementing postActivity()](#implementing-postactivity)
+- [Short Circuiting Routing](#short-circuiting-routing)
+- [Fallback Request Processing](#fallback-request-processing)
+
+### Overview
 Middleware is just a normal class or JSON object that implements one or more of three optional functions; [Middleware.contextCreated()](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.middleware.md#optional-contextcreated), [Middleware.receiveActivity()](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.middleware.md#optional-receiveactivity), and/or [Middleware.postActivity()](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.middleware.md#optional-postactivity). You add middleware to your bot using [Bot.use()](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/classes/botbuilder.bot.md#use). As activities flow in and out of the bot, the various methods you've implemented will be called to give you an opportunity to inspect/modify the incoming or outgoing activity.
 
 What should you do as middleware versus as part of your bots logic? That's largely up to you but anything you want to either do "every time" or at "any time" is potentially a good candidate to be done as middleware. 
