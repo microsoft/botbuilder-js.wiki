@@ -39,7 +39,7 @@ const adapter = new BotFrameworkAdapter({
 server.post('/api/messages', adapter.listen());
 
 // Initialize bot by passing it adapter
-const bot = new Bot(botFrameworkAdapter);
+const bot = new Bot(adapter);
 
 // Define the bots onReceive message handler
 bot.onReceive((context) => {
