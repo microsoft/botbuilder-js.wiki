@@ -54,7 +54,7 @@ context.reply(message);
 The [MessageStyler.suggestedActions()](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/classes/botbuilder.messagestyler.md#suggestedactions) returns a message containing a list of suggested actions (aka "quick replies") that will be shown to the user for a single turn of conversation:
 
 ```JavaScript
-const { MessageStyler, CardStyler } = require('botbuilder');
+const { MessageStyler } = require('botbuilder');
 
 const message = MessageStyler.suggestedActions(['red', 'green', 'blue']);
 message.text = `Which color would you like that in?`; 
