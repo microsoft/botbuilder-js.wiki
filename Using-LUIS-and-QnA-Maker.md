@@ -63,7 +63,7 @@ First require/import in the [QnAMaker](/Microsoft/botbuilder-js/tree/master/doc/
 const { QnAMaker } = require('botbuilder-ai');
 
 const qna = new QnAMaker({
-    knowlegeBaseId: '<knowledge bases id>',
+    knowledgeBaseId: '<knowledge bases id>',
     subscriptionKey: '<your subscription>',
     top: 1
 });
