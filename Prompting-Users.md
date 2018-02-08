@@ -22,7 +22,7 @@ const bot = new Bot(adapter)
     .use(new MemoryStorage())
     .use(new BotStateManager())
     .onReceive((context) => {
-        if (context.type === 'message') {
+        if (context.request.type === 'message') {
             if (context.state.conversation.prompt === undefined) {
                 // Prompt user for their name
                 context.state.conversation.prompt = 'name';
@@ -43,13 +43,13 @@ On the first turn with the user the `prompt` field will be `undefined` so we sim
 This pattern can easily be extended to ask the user a sequence of questions:
 
 ```JavaScript
-const { BotStateManage, MemoryStorage } = require('botbuilder');
+const { BotStateManager, MemoryStorage } = require('botbuilder');
 
 const bot = new Bot(adapter)
     .use(new MemoryStorage())
     .use(new BotStateManager())
     .onReceive((context) => {
-        if (context.type === 'message') {
+        if (context.request.type === 'message') {
             if (context.state.conversation.prompt === undefined) {
                 // Prompt user for their name
                 context.state.conversation.prompt = 'name';
@@ -89,7 +89,7 @@ const bot = new Bot(adapter)
     .use(new MemoryStorage())
     .use(new BotStateManager())
     .onReceive((context) => {
-        if (context.type === 'message') {
+        if (context.request.type === 'message') {
             if (!context.state.conversation.loggedIn) {
                 if (context.state.conversation.prompt === undefined) {
                     // Prompt user for their pin
