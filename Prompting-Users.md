@@ -16,7 +16,7 @@ npm install --save botbuilder-choices@preview
 Asking the user a question is pretty simple. You'll need to add the [BotStateManager](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/classes/botbuilder.botstatemanager.md) and a [Storage](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.storage.md) provider to your bots middleware stack. This will give your the ability for your bot to remember that it just asked the user a question when the user replies with their answer:
 
 ```JavaScript
-const { BotStateManage, MemoryStorage } = require('botbuilder');
+const { BotStateManager, MemoryStorage } = require('botbuilder');
 
 const bot = new Bot(adapter)
     .use(new MemoryStorage())
