@@ -99,7 +99,7 @@ const bot = new Bot(adapter)
                     // Recognize pin
                     numberModel.parse(utterance).forEach((entity) => {
                         // Validate pin
-                        const pin = parseInt(match.resolution.value);
+                        const pin = parseInt(entity.resolution.value);
                         if (pin === context.state.user.pin) {
                             context.state.conversation.loggedIn = true;
                         }
