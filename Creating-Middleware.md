@@ -1,4 +1,4 @@
-The v4 SDK has an all new multi-phase middleware system that lets you create rich plugins for your bots as well as other people bots. What can you do in middleware? Just about anything... Every activity coming into or out of your bot flows through middleware. 
+The v4 SDK has an all new multi-phase middleware system that lets you create rich plugins for your bots as well as other people's bots. What can you do in middleware? Just about anything... Every activity coming into or out of your bot flows through middleware. 
 
 - [Overview](#overview)
 - [Implementing contextCreated()](#implementing-contextcreated)
@@ -11,7 +11,7 @@ The v4 SDK has an all new multi-phase middleware system that lets you create ric
 ### Overview
 Middleware is just a normal class or JSON object that implements one or more of three optional functions; [Middleware.contextCreated()](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.middleware.md#optional-contextcreated), [Middleware.receiveActivity()](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.middleware.md#optional-receiveactivity), and/or [Middleware.postActivity()](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.middleware.md#optional-postactivity). You add middleware to your bot using [Bot.use()](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/classes/botbuilder.bot.md#use). As activities flow in and out of the bot, the various methods you've implemented will be called to give you an opportunity to inspect/modify the incoming or outgoing activity.
 
-What should you do as middleware versus as part of your bots logic? That's largely up to you but anything you want to either do "every time" or at "any time" is potentially a good candidate to be done as middleware. 
+What should you do as middleware versus as part of your bot's logic? That's largely up to you but anything you want to either do "every time" or at "any time" is potentially a good candidate to be done as middleware. 
 
 ### Implementing contextCreated()
 The [BotContext](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.__global.botcontext.md) object is a key component that your bot uses to persist conversation state and to communicate with the user. Anytime the bot creates a new instance of the context object it calls every middlewares `contextCreated()` method giving registered plugins an opportunity to either extend the context object with new properties & methods or perform some task like logging the begining of a turn with the user. For a simple example lets create a piece of middleware that logs every time contextCreated() is called:
