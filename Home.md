@@ -18,6 +18,8 @@ npm install --save botbuilder-services@preview
 npm install --save restify
 ```
 
+(Note: for some installations the install step for restify is giving an error related to gyp. If this is the case try running this: npm install -g windows-build-tools.)
+
 Paste the code below into a file called `app.js`:
 
 ```JavaScript
