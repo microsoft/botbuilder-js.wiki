@@ -12,6 +12,7 @@ The Bot Builder SDK takes a layered approach to bot development. A small core pr
 ## Conversation
 
 - [botbuilder-ai](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-ai/classes/botbuilder_ai.qnamaker.md) - Contains a class for calling the QnA Maker service.
+- [botbuilder-toybox-dialogs](https://github.com/Stevenic/botbuilder-toybox/wiki/Dialogs) - Adds a simple dialog based system for managing a bots conversations.
 
 
 ## Language Generation
