@@ -19,7 +19,6 @@ Install [Lerna](https://lernajs.io/) and dev dependencies:
 npm install --global lerna
 npm install --global typescript
 npm install --global mocha
-npm install --global autorest
 npm install
 ```
 
@@ -39,3 +38,9 @@ lerna run build-docs  # Generate all documentation for SDK packages.
 ```
 
 The `prep-test.cmd` command is run to install test keys and start the [Azure Storage Emulator](https://docs.microsoft.com/en-us/azure/storage/common/storage-use-emulator) if its installed. Any unit tests needing test keys or the storage emulator are designed to be skipped if their dependencies are missing so most developers won't need to worry about running this command. 
+
+If you have a need to re-generate the LUIS or connector clients using the latest swagger you'll need to install `autorest` (requires Node 7.10.0 or higher):
+
+```bash
+npm install --global autorest
+```
