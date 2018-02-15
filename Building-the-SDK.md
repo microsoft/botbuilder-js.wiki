@@ -19,6 +19,7 @@ Install [Lerna](https://lernajs.io/) and dev dependencies:
 npm install --global lerna
 npm install --global typescript
 npm install --global mocha
+npm install --global autorest
 npm install
 ```
 
