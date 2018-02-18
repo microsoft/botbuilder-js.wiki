@@ -17,6 +17,9 @@ The Bot Builder SDK takes a layered approach to bot development. A small core pr
 
 ## Language Generation
 
+## Language Translation
+- [translation-middleware](https://github.com/ryanvolum/translation-middleware) - A piece of middleware that will automatically translate incoming and outgoing messages. The developer has the ability to provide their own conversation logic for managing the users switching of language. 
+
 ## Language Understanding
 
 - [botbuilder-ai](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-ai/classes/botbuilder_ai.luisrecognizer.md) - Contains an intent recognizer for calling the LUIS service.
