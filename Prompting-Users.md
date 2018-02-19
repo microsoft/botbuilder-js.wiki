@@ -90,31 +90,20 @@ const bot = new Bot(adapter)
     .use(new BotStateManager())
     .onReceive((context) => {
         if (context.request.type === 'message') {
-            if (!context.state.conversation.loggedIn) {
-                if (context.state.conversation.prompt === undefined) {
-                    // Prompt user for their pin
-                    context.state.conversation.prompt = 'pin';
-                    context.reply(`What is your PIN number?`);
+            if (context.state.conversation.prompt === undefined) {
+                // Prompt user for a number
+                context.state.conversation.prompt = 'number';
+                context.reply(`Enter a number.`);
+            } else if (context.state.conversation.prompt === 'number') {
+                // Recognize number
+                const results = numberModel.parse(utterance);
+                if (results.length > 0) {
+                    const value = parseInt(results[0].resolution.value);
+                    delete context.state.conversation.prompt;
+                    context.reply(`You entered: ${value}`);
                 } else {
-                    // Recognize pin
-                    numberModel.parse(utterance).forEach((entity) => {
-                        // Validate pin
-                        const pin = parseInt(entity.resolution.value);
-                        if (pin === context.state.user.pin) {
-                            context.state.conversation.loggedIn = true;
-                        }
-                    });
-
-                    // Re-prompt if not a valid pin
-                    if (context.state.conversation.loggedIn) {
-                        context.state.conversation.prompt = undefined;
-                        return botLogic(context);
-                    } else {
-                        context.reply(`I'm sorry. That's not a valid PIN. What is your PIN number?`);
-                    }
+                    context.reply(`Invalid number. Enter a number.`);
                 }
-            } else {
-                return botLogic(context);
             }
         }
     });
