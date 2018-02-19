@@ -5,6 +5,7 @@ While the v4 SDK no longer includes a built-in prompt system, a couple of helper
 - [Recognizing Numbers](#recognizing-numbers)
 - [Recognizing Booleans](#recognizing-booleans)
 - [Recognizing Datetime](#recognizing-datetime)
+- [Prompt for Choices](#prompt-for-choices)
 
 ### Installing Packages
 Use npm to add these libraries to your bots package.json file:
@@ -98,7 +99,7 @@ const bot = new Bot(adapter)
                 context.reply(`Enter a number.`);
             } else if (context.state.conversation.prompt === 'number') {
                 // Recognize number
-                const results = numberModel.parse(utterance);
+                const results = numberModel.parse(context.request.text);
                 if (results.length > 0 && results[0].resolution) {
                     const value = parseInt(results[0].resolution.value);
                     context.reply(`You entered: ${value}`);
@@ -130,7 +131,7 @@ const bot = new Bot(adapter)
                 context.reply(`Say "yes" or "no".`);
             } else if (context.state.conversation.prompt === 'boolean') {
                 // Recognize boolean
-                const results = booleanModel.parse(utterance);
+                const results = booleanModel.parse(context.request.text);
                 if (results.length > 0 && results[0].resolution) {
                     const value = results[0].resolution.value;
                     context.reply(`You entered: ${value}`);
@@ -162,7 +163,7 @@ const bot = new Bot(adapter)
                 context.reply(`Enter a date or time.`);
             } else if (context.state.conversation.prompt === 'datetime') {
                 // Recognize datetime
-                const results = dateTimeModel.parse(utterance);
+                const results = dateTimeModel.parse(context.request.text);
                 if (results.length > 0 && results[0].resolution) {
                     const values = results[0].resolution.values;
                     context.reply(`Date recognized: ${JSON.stringify(values)}`);
@@ -175,3 +176,35 @@ const bot = new Bot(adapter)
     });
 ```
 
+### Prompt for Choices
+With the [botbuilder-choices](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-choices/README.md) package you can use the [ChoiceStyler](https://github.com/Microsoft/botbuilder-js/tree/master/doc/botbuilder-choices/classes/botbuilder_choices.choicestyler.md) to generate a rich prompt with a dynamically formatted list of choices and the [recognizeChoices()](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-choices/README.md#recognizechoices) function to then identify the users selection:
+
+```JavaScript
+const { ChoiceStyler, recognizeChoices } = require('botbuilder-choices');
+
+const choices = ['red', 'green', 'blue'];
+
+const bot = new Bot(adapter)
+    .use(new MemoryStorage())
+    .use(new BotStateManager())
+    .onReceive((context) => {
+        if (context.request.type === 'message') {
+            if (context.state.conversation.prompt === undefined) {
+                // Prompt user for a choice
+                context.state.conversation.prompt = 'choice';
+                const prompt = ChoiceStyler.forChannel(context, choices, `Pick a color`);
+                context.reply(prompt);
+            } else if (context.state.conversation.prompt === 'datetime') {
+                // Recognize choice
+                const results = recognizeChoices(context.request.text, choices);
+                if (results.length > 0) {
+                    const choice = results[0].resolution;
+                    context.reply(`Choice recognized: ${JSON.stringify(choice)}`);
+                    delete context.state.conversation.prompt;
+                } else {
+                    context.reply(ChoiceStyler.forChannel(context, choices, `I didn't get that. Pick a color`));
+                }
+            }
+        }
+    });
+``` 
