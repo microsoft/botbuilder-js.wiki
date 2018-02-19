@@ -97,10 +97,10 @@ const bot = new Bot(adapter)
             } else if (context.state.conversation.prompt === 'number') {
                 // Recognize number
                 const results = numberModel.parse(utterance);
-                if (results.length > 0) {
+                if (results.length > 0 && results[0].resolution) {
                     const value = parseInt(results[0].resolution.value);
-                    delete context.state.conversation.prompt;
                     context.reply(`You entered: ${value}`);
+                    delete context.state.conversation.prompt;
                 } else {
                     context.reply(`Invalid number. Enter a number.`);
                 }
@@ -108,3 +108,36 @@ const bot = new Bot(adapter)
         }
     });
 ``` 
+
+### Recognizing Booleans
+You can use the BooleanModel to recognize yes/no responses as boolean true/false:
+
+```JavaScript
+const Recognizers = require('@microsoft/recognizers-text-options');
+
+const booleanModel = Recognizers.OptionsRecognizer.instance.getBooleanModel('en-us');
+
+const bot = new Bot(adapter)
+    .use(new MemoryStorage())
+    .use(new BotStateManager())
+    .onReceive((context) => {
+        if (context.request.type === 'message') {
+            if (context.state.conversation.prompt === undefined) {
+                // Prompt user for a boolean
+                context.state.conversation.prompt = 'boolean';
+                context.reply(`Say "yes" or "no".`);
+            } else if (context.state.conversation.prompt === 'boolean') {
+                // Recognize boolean
+                const results = booleanModel.parse(utterance);
+                if (results.length > 0 && results[0].resolution) {
+                    const value = results[0].resolution.value;
+                    context.reply(`You entered: ${value}`);
+                    delete context.state.conversation.prompt;
+                } else {
+                    context.reply(`Not recognized. Say "yes" or "no".`);
+                }
+            }
+        }
+    });
+```
+
