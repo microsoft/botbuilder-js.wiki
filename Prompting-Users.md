@@ -3,6 +3,8 @@ While the v4 SDK no longer includes a built-in prompt system, a couple of helper
 - [Installing Packages](#installing-packages)
 - [Asking Questions](#asking-questions)
 - [Recognizing Numbers](#recognizing-numbers)
+- [Recognizing Booleans](#recognizing-booleans)
+- [Recognizing Datetime](#recognizing-datetime)
 
 ### Installing Packages
 Use npm to add these libraries to your bots package.json file:
@@ -135,6 +137,38 @@ const bot = new Bot(adapter)
                     delete context.state.conversation.prompt;
                 } else {
                     context.reply(`Not recognized. Say "yes" or "no".`);
+                }
+            }
+        }
+    });
+```
+
+### Recognizing Datetime
+The DateTimeModel recognizes a wide range of date and time expressions and is compatible with LUIS's [datetimev2 entities](https://docs.microsoft.com/en-us/azure/cognitive-services/luis/pre-builtentities#use-a-prebuilt-datetimev2-entity):
+
+```JavaScript
+const Recognizers = require('@microsoft/recognizers-text-date-time');
+
+const dateTimeModel = Recognizers.DateTimeRecognizer.instance.getDateTimeModel('en-us');
+
+const bot = new Bot(adapter)
+    .use(new MemoryStorage())
+    .use(new BotStateManager())
+    .onReceive((context) => {
+        if (context.request.type === 'message') {
+            if (context.state.conversation.prompt === undefined) {
+                // Prompt user for a datetime
+                context.state.conversation.prompt = 'datetime';
+                context.reply(`Enter a date or time.`);
+            } else if (context.state.conversation.prompt === 'datetime') {
+                // Recognize datetime
+                const results = dateTimeModel.parse(utterance);
+                if (results.length > 0 && results[0].resolution) {
+                    const values = results[0].resolution.values;
+                    context.reply(`Date recognized: ${JSON.stringify(values)}`);
+                    delete context.state.conversation.prompt;
+                } else {
+                    context.reply(`Invalid date. Enter a date or time.`);
                 }
             }
         }
