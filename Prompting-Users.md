@@ -5,6 +5,7 @@ While the v4 SDK no longer includes a built-in prompt system, a couple of helper
 - [Recognizing Numbers](#recognizing-numbers)
 - [Recognizing Booleans](#recognizing-booleans)
 - [Recognizing Datetime](#recognizing-datetime)
+- [Recognizing Attachments](#recognizing-attachments)
 - [Prompt for Choices](#prompt-for-choices)
 
 ### Installing Packages
@@ -176,6 +177,33 @@ const bot = new Bot(adapter)
     });
 ```
 
+### Recognizing Attachments
+Prompting the user to upload an image and then recognizing the uploaded attachment is simply a matter of looking at the `context.request.attachments` field instead of `context.request.text`:
+
+```JavaScript
+const bot = new Bot(adapter)
+    .use(new MemoryStorage())
+    .use(new BotStateManager())
+    .onReceive((context) => {
+        if (context.request.type === 'message') {
+            if (context.state.conversation.prompt === undefined) {
+                // Prompt user for an image
+                context.state.conversation.prompt = 'image';
+                context.reply(`Send me an image.`);
+            } else if (context.state.conversation.prompt === 'image') {
+                // Recognize uploaded attachment
+                const attachments = context.request.attachments || [];
+                if (attachments.length > 0) {
+                    context.reply(`You uploaded ${attachments.length} image(s)`);
+                    delete context.state.conversation.prompt;
+                } else {
+                    context.reply(`I didn't get anything. Please upload an image.`);
+                }
+            }
+        }
+    });
+```
+
 ### Prompt for Choices
 With the [botbuilder-choices](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-choices/README.md) package you can use the [ChoiceStyler](https://github.com/Microsoft/botbuilder-js/tree/master/doc/botbuilder-choices/classes/botbuilder_choices.choicestyler.md) to generate a rich prompt with a dynamically formatted list of choices and the [recognizeChoices()](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-choices/README.md#recognizechoices) function to then identify the users selection:
 
@@ -194,7 +222,7 @@ const bot = new Bot(adapter)
                 context.state.conversation.prompt = 'choice';
                 const prompt = ChoiceStyler.forChannel(context, choices, `Pick a color`);
                 context.reply(prompt);
-            } else if (context.state.conversation.prompt === 'datetime') {
+            } else if (context.state.conversation.prompt === 'choice') {
                 // Recognize choice
                 const results = recognizeChoices(context.request.text, choices);
                 if (results.length > 0) {
