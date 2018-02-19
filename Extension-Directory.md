@@ -18,7 +18,7 @@ The Bot Builder SDK takes a layered approach to bot development. A small core pr
 ## Language Generation
 
 ## Language Translation
-- [translation-middleware](https://github.com/ryanvolum/translation-middleware) - A piece of middleware that will automatically translate incoming and outgoing messages. The developer has the ability to provide their own conversation logic for managing the users switching of language. 
+- [botbuilder-translate](https://www.npmjs.com/package/botbuilder-translate) - A piece of middleware that will automatically translate incoming and outgoing messages. The developer has the ability to provide their own conversation logic for managing the users switching of language. 
 
 ## Language Understanding
 
