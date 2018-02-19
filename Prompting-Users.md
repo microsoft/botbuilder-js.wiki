@@ -6,7 +6,7 @@ While the v4 SDK no longer includes a built-in prompt system, a couple of helper
 - [Recognizing Booleans](#recognizing-booleans)
 - [Recognizing Datetime](#recognizing-datetime)
 - [Recognizing Attachments](#recognizing-attachments)
-- [Prompt for Choices](#prompt-for-choices)
+- [Prompting for Choices](#prompting-for-choices)
 
 ### Installing Packages
 Use npm to add these libraries to your bots package.json file:
@@ -204,7 +204,7 @@ const bot = new Bot(adapter)
     });
 ```
 
-### Prompt for Choices
+### Prompting for Choices
 With the [botbuilder-choices](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-choices/README.md) package you can use the [ChoiceStyler](https://github.com/Microsoft/botbuilder-js/tree/master/doc/botbuilder-choices/classes/botbuilder_choices.choicestyler.md) to generate a rich prompt with a dynamically formatted list of choices and the [recognizeChoices()](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-choices/README.md#recognizechoices) function to then identify the users selection:
 
 ```JavaScript
