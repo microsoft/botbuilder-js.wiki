@@ -1,5 +1,3 @@
-# Contributing to Bot Builder
-
 We would love for you to contribute to Bot Builder v4 and help make it the best tool for building bots on the planet! As a contributor, here are the guidelines we would like you to follow:
 
  - [Code of Conduct](#code-of-conduct)
