@@ -6,7 +6,7 @@ We would love for you to contribute to Bot Builder v4 and help make it the best 
  - [Question or Problem?](#got-a-question-or-problem)
  - [Issues and Bugs](#found-a-bug)
  - [Feature Requests](#missing-a-feature)
- - [Submission Guidelines](#submit)
+ - [Submission Guidelines](#submission-guidelines)
  - [Contributor License Agreement (CLA)](#contributor-license-agreement-cla)
  - [Reporting Security Issues](#reporting-security-issues)
 
