@@ -3,10 +3,7 @@ A bot is an application than can communicate conversationally with a user. A bot
 
 > Use **Bot Building Basics** section of navbar on the right to explore other topics. 
 
-## Architecture
-The SDK defines a bot object that can communicate with a user over various channels. The bot itself does not need to manage connections to these channels, as that is handled through an adapter. The bot object also defines a middleware collection and a way to call out to your business logic. The following diagram illustrates elements of a bot application, and the following sections describe these in more detail.
-
-![Overview](https://github.com/Microsoft/botbuilder-js/blob/master/doc/media/bot-overview.png)
+The SDK defines a bot object that can communicate with a user over various channels. The bot itself does not need to manage connections to these channels, as that is handled through an adapter. The bot object also defines a middleware collection and a way to call out to your business logic. 
 
 ## The bot object and adapter
 The bot constructor requires an adapter, which handles authentication and manages HTTP requests from the connector layer.
