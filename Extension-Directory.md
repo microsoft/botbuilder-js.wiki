@@ -34,10 +34,12 @@ The Bot Builder SDK takes a layered approach to bot development. A small core pr
 
 ## Middleware
 
+- [botbuilder-filter](https://github.com/ryanvolum/botbuilder-filter) - A BotBuilder v4 extension for filtering middleware using a developer-defined predicate.
+- [botbuilder-timeoutwarning-middleware](https://www.npmjs.com/package/botbuilder-timeoutwarning-middleware) - Monitors incoming request to make sure they're not taking longer then 10 seconds and logs a warning if they are.
 - [botbuilder-toybox-middleware](https://github.com/Stevenic/botbuilder-toybox/wiki/Middleware) - A collection of useful middleware for your bot.
+
 
 ## Other
 
 - [botbuilder-ai](https://github.com/Microsoft/botbuilder-js/tree/master/doc/botbuilder-ai) - Contains classes for calling Microsoft services like Bing Search and the Translator Text API.
-- [botbuilder-timeoutwarning-middleware](https://www.npmjs.com/package/botbuilder-timeoutwarning-middleware) - Monitors incoming request to make sure they're not taking longer then 10 seconds and logs a warning if they are.
 
