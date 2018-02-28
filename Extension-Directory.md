@@ -14,7 +14,7 @@ The Bot Builder SDK takes a layered approach to bot development. A small core pr
 - [botbuilder-ai](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-ai/classes/botbuilder_ai.qnamaker.md) - Contains a class for calling the QnA Maker service.
 - [botbuilder-toybox-dialogs](https://github.com/Stevenic/botbuilder-toybox/wiki/Dialogs) - Adds a simple dialog based system for managing a bots conversations.
 - [botbuilder-toybox-prompts](https://github.com/Stevenic/botbuilder-toybox/wiki/Prompts) - Lightweight prompt library for asking the user questions.
-
+- [promptly-js](https://github.com/cmayomsft/promptly-js) - A conversation modelling library for building bots with Bot Builder SDK V4.
 
 ## Language Generation
 
