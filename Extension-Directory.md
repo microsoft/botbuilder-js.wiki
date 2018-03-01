@@ -15,6 +15,7 @@ The Bot Builder SDK takes a layered approach to bot development. A small core pr
 - [botbuilder-toybox-dialogs](https://github.com/Stevenic/botbuilder-toybox/wiki/Dialogs) - Adds a simple dialog based system for managing a bots conversations.
 - [botbuilder-toybox-prompts](https://github.com/Stevenic/botbuilder-toybox/wiki/Prompts) - Lightweight prompt library for asking the user questions.
 - [promptly-js](https://github.com/cmayomsft/promptly-js) - A conversation modelling library for building bots with Bot Builder SDK V4.
+- [Topical](https://github.com/billba/topical) - A framework for modeling conversations using the Topics pattern.
 
 ## Language Generation
 
