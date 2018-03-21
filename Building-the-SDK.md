@@ -14,21 +14,26 @@ cd botbuilder-js
 ```
 
 Install [Lerna](https://lernajs.io/) and dev dependencies:
-
 ```bash
-npm install --global lerna
-npm install --global typescript
-npm install --global mocha
+npm install --global lerna nyc mocha
+cd tools
 npm install
+cd ..
 ```
 
-Run lerna bootstrap:
+Run lerna bootstrap, this will link all the SDK packages locally so you can easily debug:
 
 ```bash
 lerna bootstrap --hoist
 ```
 
-Run any of the following scripts to build and test:
+Verify your installation, this will build, run all the tests and give you a coverage report:
+
+```bash
+npm test
+```
+
+You can also use lerna to run the various scripts across all the SDK packages:
 
 ```
 lerna run build       # Build all of the SDK packages.
