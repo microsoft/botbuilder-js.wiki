@@ -12,9 +12,8 @@ npm init
 
 Next install the preview bits of the SDK and restify from npm:
 
-```bast
+```bash
 npm install --save botbuilder@preview
-npm install --save botbuilder-services@preview
 npm install --save restify
 ```
 
@@ -23,8 +22,7 @@ npm install --save restify
 Paste the code below into a file called `app.js`:
 
 ```JavaScript
-const { Bot } = require('botbuilder');
-const { BotFrameworkAdapter } = require('botbuilder-services');
+const { BotFrameworkAdapter, MemoryStorage, ConversationState } = require('botbuilder');
 const restify = require('restify');
 
 // Create server
@@ -33,21 +31,20 @@ server.listen(process.env.port || process.env.PORT || 3978, function () {
     console.log(`${server.name} listening to ${server.url}`);
 });
 
-// Create adapter and listen to servers '/api/messages' route.
+// Create adapter (it's ok for MICROSOFT_APP_ID and MICROSOFT_APP_PASSWORD to be blank for now)  
 const adapter = new BotFrameworkAdapter({ 
     appId: process.env.MICROSOFT_APP_ID, 
     appPassword: process.env.MICROSOFT_APP_PASSWORD 
 });
-server.post('/api/messages', adapter.listen());
 
-// Initialize bot by passing it adapter
-const bot = new Bot(adapter);
-
-// Define the bots onReceive message handler
-bot.onReceive((context) => {
-    if (context.request.type === 'message') {
-        context.reply(`Hello World`);
-    }
+// Listen for incoming requests 
+server.post('/api/messages', (req, res) => {
+    // Route received request to adapter for processing
+    adapter.processRequest(req, res, (context) => {
+        if (context.request.type === 'message') {
+            return context.sendActivity(`Hello World!`);
+        }
+    });
 });
 ```
 
