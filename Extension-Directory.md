@@ -4,8 +4,7 @@ The Bot Builder SDK takes a layered approach to bot development. A small core pr
 
 ## Adapters
 
-- [botbuilder-services](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-services/README.md) - Contains an adapter for connecting to the Microsoft Bot Framework and the Bot Framework Emulator.
-- [botbuilder-node](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-node/classes/botbuilder_node.consoleadapter.md) - Contains an adapter for chatting with a user from the command line via a console window.
+- [botbuilder-botbldr](https://github.com/billba/botbldr) - Get up and running quickly with BotBuilder v4 with bot classes that add features to context and hide the messy plumbing.
 
 ## Analytics
 
@@ -30,7 +29,6 @@ The Bot Builder SDK takes a layered approach to bot development. A small core pr
 ## Memory 
 
 - [botbuilder-azure](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-azure/README.md) - Contains classes for persisting a bots state to Azure services like Table Storage.
-- [botbuilder-node](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-node/classes/botbuilder_node.filestorage.md) - Contains a storage provider for persisting a bots state to disk.
 
 
 ## Middleware
