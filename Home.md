@@ -38,9 +38,9 @@ const adapter = new BotFrameworkAdapter({
 });
 
 // Listen for incoming requests 
-server.post('/api/messages', async (req, res) => {
+server.post('/api/messages', (req, res) => {
     // Route received request to adapter for processing
-    adapter.processRequest(req, res, (context) => {
+    adapter.processRequest(req, res, async (context) => {
         if (context.request.type === 'message') {
             await return context.sendActivity(`Hello World!`);
         }
