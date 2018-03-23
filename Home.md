@@ -38,11 +38,11 @@ const adapter = new BotFrameworkAdapter({
 });
 
 // Listen for incoming requests 
-server.post('/api/messages', (req, res) => {
+server.post('/api/messages', async (req, res) => {
     // Route received request to adapter for processing
     adapter.processRequest(req, res, (context) => {
         if (context.request.type === 'message') {
-            return context.sendActivity(`Hello World!`);
+            await return context.sendActivity(`Hello World!`);
         }
     });
 });
