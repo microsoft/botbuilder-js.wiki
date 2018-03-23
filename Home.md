@@ -22,7 +22,7 @@ npm install --save restify
 Paste the code below into a file called `app.js`:
 
 ```JavaScript
-const { BotFrameworkAdapter, MemoryStorage, ConversationState } = require('botbuilder');
+const botbuilder = require('botbuilder');
 const restify = require('restify');
 
 // Create server
@@ -32,7 +32,7 @@ server.listen(process.env.port || process.env.PORT || 3978, function () {
 });
 
 // Create adapter (it's ok for MICROSOFT_APP_ID and MICROSOFT_APP_PASSWORD to be blank for now)  
-const adapter = new BotFrameworkAdapter({ 
+const adapter = new botbuilder.BotFrameworkAdapter({ 
     appId: process.env.MICROSOFT_APP_ID, 
     appPassword: process.env.MICROSOFT_APP_PASSWORD 
 });
@@ -42,7 +42,7 @@ server.post('/api/messages', (req, res) => {
     // Route received request to adapter for processing
     adapter.processRequest(req, res, async (context) => {
         if (context.request.type === 'message') {
-            await return context.sendActivity(`Hello World!`);
+            await context.sendActivity(`Hello World!`);
         }
     });
 });
