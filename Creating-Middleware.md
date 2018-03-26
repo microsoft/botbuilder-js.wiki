@@ -1,12 +1,12 @@
 The v4 SDK has an all new multi-phase middleware system that lets you create rich plugins for your bots as well as other people's bots. What can you do in middleware? Just about anything... Every activity coming into or out of your bot flows through middleware. 
 
 - [Overview](#overview)
-- [Adding Middleware](#Adding-Middleware)
-- [Implementing your own Middleware](#Implementing-your-own-Middleware)
-- [BotContext Lifetime ](#BotContext-Lifetime )
+- [Adding Middleware](#adding-middleware)
+- [Implementing your own Middleware](#implementing-your-own-middleware)
+- [BotContext Lifetime ](#botcontext-lifetime )
 - [Short Circuiting Routing](#short-circuiting-routing)
 - [Fallback Request Processing](#fallback-request-processing)
-- [Adding activity handlers](#Adding-activity-handlers)
+- [Adding activity handlers](#adding-activity-handlers)
 
 ### Overview
 Middleware is simply a class that sits between the adapter, which processes and directs incoming messages, and your bot logic, which defines how your bot will interact with the user. As activities flow in and out of the bot, each piece of middleware can inspect or act upon the activity, both before and after the bot logic runs.
