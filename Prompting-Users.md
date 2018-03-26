@@ -12,12 +12,12 @@ While the v4 SDK no longer includes a built-in prompt system, a couple of helper
 Use npm to add these libraries to your bots package.json file:
 
 ```bash
-npm install --save @microsoft/recognizers-text-suite@preview
-npm install --save botbuilder-choices@preview
+npm install --save botbuilder@preview
+npm install --save botbuilder-prompts@preview
 ```
 
 ### Asking Questions
-Asking the user a question is pretty simple. You'll need to add the [BotStateManager](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/classes/botbuilder.botstatemanager.md) and a [Storage](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.storage.md) provider to your bots middleware stack. This will give your the ability for your bot to remember that it just asked the user a question when the user replies with their answer:
+Asking the user a question is pretty simple. You'll need to add the [ConversationState](/Microsoft/botbuilder-js/blob/master/doc/botbuilder/classes/botbuilder.conversationstate.md) class to your bots middleware stack. This will give your the ability for your bot to remember that it just asked the user a question when the user replies with their answer:
 
 ```JavaScript
 const { BotFrameworkAdapter, ConversationState, MemoryStorage } = require('botbuilder');
@@ -60,34 +60,34 @@ On the first turn with the user the `prompt` field will be `undefined` so we sim
 This pattern can easily be extended to ask the user a sequence of questions:
 
 ```JavaScript
-const { BotStateManager, MemoryStorage } = require('botbuilder');
-
-const bot = new Bot(adapter)
-    .use(new MemoryStorage())
-    .use(new BotStateManager())
-    .onReceive((context) => {
+// Listen for incoming requests 
+server.post('/api/messages', (req, res) => {
+    // Route received request to adapter for processing
+    adapter.processRequest(req, res, (context) => {
         if (context.request.type === 'message') {
-            if (context.state.conversation.prompt === undefined) {
+            const state = conversationState.get(context);
+            if (state.prompt === undefined) {
                 // Prompt user for their name
-                context.state.conversation.prompt = 'name';
-                context.reply(`Hi. What's your name?`);
-            } else if (context.state.conversation.prompt === 'name') {
+                state.prompt = 'name';
+                return context.sendActivity(`Hi. What's your name?`);
+            } else if (state.prompt === 'name') {
                 // Save their answer
                 const name = context.request.text;
-                context.state.user.name = name;
+                state.name = name;
 
                 // Prompt for their location
-                context.state.conversation.prompt = 'location';
-                context.reply(`Nice to meet you ${name}. Where do you live?`);
+                state.prompt = 'location';
+                return context.sendActivity(`Nice to meet you ${name}. Where do you live?`);
             } else {
                 // Save their answer
                 const location = context.request.text;
-                context.state.user.location = location;
-                context.state.conversation.prompt = undefined;
-                context.reply(`Oh... I've heard of ${location}. It sounds like a lovely place.`);
+                state.location = location;
+                state.prompt = undefined;
+                return context.sendActivity(`Oh... I've heard of ${location}. It sounds like a lovely place.`);
             }
         }
     });
+});
 ``` 
 
 There are any number of other approaches you could take to tracking where this bot is conversationally with the user, but they will all likely build off this simple pattern.
