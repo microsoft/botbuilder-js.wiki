@@ -40,9 +40,9 @@ const adapter = new botbuilder.BotFrameworkAdapter({
 // Listen for incoming requests 
 server.post('/api/messages', (req, res) => {
     // Route received request to adapter for processing
-    adapter.processRequest(req, res, async (context) => {
+    adapter.processRequest(req, res, (context) => {
         if (context.request.type === 'message') {
-            await context.sendActivity(`Hello World!`);
+            return context.sendActivity(`Hello World!`);
         }
     });
 });
