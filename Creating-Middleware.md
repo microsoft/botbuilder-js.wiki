@@ -1,142 +1,148 @@
 The v4 SDK has an all new multi-phase middleware system that lets you create rich plugins for your bots as well as other people's bots. What can you do in middleware? Just about anything... Every activity coming into or out of your bot flows through middleware. 
 
 - [Overview](#overview)
-- [Implementing contextCreated()](#implementing-contextcreated)
-- [BotContext Lifetime](#botcontext-lifetime)
-- [Implementing receiveActivity()](#implementing-receiveactivity)
-- [Implementing postActivity()](#implementing-postactivity)
+- [Adding Middleware](#Adding-Middleware)
+- [Implementing your own Middleware](#Implementing-your-own-Middleware)
+- [BotContext Lifetime ](#BotContext-Lifetime )
 - [Short Circuiting Routing](#short-circuiting-routing)
 - [Fallback Request Processing](#fallback-request-processing)
+- [Adding activity handlers](#Adding-activity-handlers)
 
 ### Overview
-Middleware is just a normal class or JSON object that implements one or more of three optional functions; [Middleware.contextCreated()](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.middleware.md#optional-contextcreated), [Middleware.receiveActivity()](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.middleware.md#optional-receiveactivity), and/or [Middleware.postActivity()](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.middleware.md#optional-postactivity). You add middleware to your bot using [Bot.use()](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/classes/botbuilder.bot.md#use). As activities flow in and out of the bot, the various methods you've implemented will be called to give you an opportunity to inspect/modify the incoming or outgoing activity.
+Middleware is simply a class that sits between the adapter, which processes and directs incoming messages, and your bot logic, which defines how your bot will interact with the user. As activities flow in and out of the bot, each piece of middleware can inspect or act upon the activity, both before and after the bot logic runs.
 
-What should you do as middleware versus as part of your bot's logic? That's largely up to you but anything you want to either do "every time" or at "any time" is potentially a good candidate to be done as middleware. 
+What should go in middleware versus your bot logic? Ultimately that is up to you, but good candidates for middleware include:
+* storage or persistence
+* logging
+* translation
+* anything that you want to do "every time" or "any time"
 
-### Implementing contextCreated()
-The [BotContext](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.__global.botcontext.md) object is a key component that your bot uses to persist conversation state and to communicate with the user. Anytime the bot creates a new instance of the context object it calls every middlewares `contextCreated()` method giving registered plugins an opportunity to either extend the context object with new properties & methods or perform some task like logging the begining of a turn with the user. For a simple example lets create a piece of middleware that logs every time contextCreated() is called:
+### Adding Middleware
+Middlewares can be added to your bot by declaring them in the `adapter.use` method. In the sample below, two middlewares are added, the first one is declared externally and the second one is declared inline.
 
 ```JavaScript
-bot.use({
-    contextCreated: (context, next) => {
-        const conversationId = context.conversationReference.conversation.id 
-        console.log(`contextCreated: called for '${conversationId}'`);
-        return next();
-    }
+const adapter = new botbuilder.BotFrameworkAdapter({ 
+    appId: process.env.MICROSOFT_APP_ID, 
+    appPassword: process.env.MICROSOFT_APP_PASSWORD 
 });
+const conversationState = new botbuilder.ConversationState(new botbuilder.MemoryStorage());
+adapter.use(conversationState);
+adapter.use({
+     async onProcessRequest (context, next) {
+         await context.sendActivity("Preprocessing middleware 1.");
+         await next();
+         await context.sendActivity("Post processing middleware 1.");
+     }
+})
 ```
 
-Calling `next()` causes execution to continue to the next piece of middleware. All middleware methods are required to return a [promise](https://www.promisejs.org/) and since the `next()` function returns the promise from the next piece of middleware it's often simple enough to just `return next()`. The fact `next()` returns a promise is powerful though because it lets you write code that runs **after** the rest of the middleware stack has run. We can extnd our logger to log the trailing edge of the call as well:
+### Implementing your own Middleware
 
-```JavaScript
-bot.use({
-    contextCreated: (context, next) => {
-        const conversationId = context.conversationReference.conversation.id 
-        console.log(`contextCreated: called for '${conversationId}'`);
-        return next().then(() => {
-                console.log(`contextCreated: completed for '${conversationId}'`);
-            });
+Each piece of middleware inherits from `Middleware` and always implements `onProcessRequest()`, which is run on every activity that gets sent to your bot. For each piece of middleware added, `onProcessRequest()` gets a chance to modify the context object or perform a task, such as logging, before allowing other middleware or bot logic to interact with the context object as it continues down the pipeline.
+
+To implement your own middle, first define your middleware logic:
+
+**mymiddleware.js**
+
+```javascript
+class myMiddleware {
+    async onProcessRequest (context, next) {
+        await context.sendActivity("Preprocessing middleware 1.");
+        await next();
+        await context.sendActivity("Post processing middleware 1.");
     }
+}
+
+exports.myMiddleware = myMiddleware;
+```
+
+Then, include it into your **app.js** bot code and attached it to the `adapter.use()`.
+
+```javascript
+const MyMiddleware = require('./mymiddleware');
+const myMiddleware = new MyMiddleware.myMiddleware();
+
+const adapter = new botbuilder.BotFrameworkAdapter({ 
+    appId: process.env.MICROSOFT_APP_ID, 
+    appPassword: process.env.MICROSOFT_APP_PASSWORD 
 });
+const conversationState = new botbuilder.ConversationState(new botbuilder.MemoryStorage());
+adapter.use(myMiddleware);
 ```
 
 ### BotContext Lifetime 
-Middleware is executed in the order its added and the flow varies slightly for **reactive messaging** versus **proactive messaging**.  In the reactive case where the bot is responding to a activity received from the user, the activity flows from `adapter.onReceive() ==> each contextCreated() ==> each receiveActivity() ==> onReceive()`. Once the bots logic in the `onReceive()` handler completes, the promise chain built up by all of these calls will be `resolved()` giving every piece of middleware an opportunity to execute code of the trailing edge of the stack. 
+The [BotContext](https://github.com/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.__global.botcontext.md) object is a key component that your bot uses to persist conversation state and to communicate with the user. Every time a new activity comes in, a new context object is created and is sent through the middleware pipeline.
 
-Once the execution of the promise chain returned by `contextCreated()` fully resolves things aren't quite finished yet. At that point the bot will flush any queued up responses for the user. This results in a new series of calls through the middleware set that look like `each postActivity() ==> adapter.post()`. Again, each piece of middleware is executed in the order they're added and they have an opportunity to execute logic on both the leading and trailing edges of the call. 
+For each activity, the middleware is executed in the order in which it was added to your bot application. The middleware class implements `onProcessRequest` method of the `Middleware` interface. The code enters the `onProcessRequest()` of the first middleware until it encounters `await next()`, at which point it passes execution to the `onProcessRequest()` method of the second middleware. When that second layer encounters `await next()` it passes it onto the third layer, and so on.
 
-Upon completion of the flush the context object is disposed of and calls to any of its methods will result in an exception being raised.
+After the last layer executes `await next()`, the bot specific logic runs, and then execution continues after that `await next()` command and continues until `onProcessRequest()` completes, at which point execution is passed back up the stack to the previous layer just after it's `await next()` command.
 
-The proactive flow is very similar and looks like `bot.createContext() ==> each contextCreated() ==> onReady()`. Your call to [bot.createContext()](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/classes/botbuilder.bot.md#createcontext) triggers the calling of every middlewares `contextCreated()` method before calling the `onReady()` handler you passed in. Once your logic finishes executing the promise chain will be resolved and then any queued up responses will be flushed and the context destroyed.
-
-Because of the multi-phase nature of the bots middleware stack the complete lifetime of the `BotContext` is from the leading edge of the call to `contextCreated()` to the trailing edge of the last call to `postActivity()`. I say last call because the bot can manually flush queued up responses which will results in an additional call to `postActivity()`.
-
-### Implementing receiveActivity()
-As outlined in the flow described [above](#botcontext-lifetime) a middlewares `receiveActivity()` method is called anytime the bot receives an activity from the user. This is a great place to perform things like machine translation or sentiment analysis on a users message or handle a common user request like asking to start over. Lets expand on the implementation of our logger middleware:
-
-```JavaScript
-bot.use({
-    contextCreated: (context, next) => {
-        const conversationId = context.conversationReference.conversation.id 
-        console.log(`contextCreated: called for '${conversationId}'`);
-        return next().then(() => {
-                console.log(`contextCreated: completed for '${conversationId}'`);
-            });
-    },
-    receiveActivity: (context, next) => {
-        const conversationId = context.conversationReference.conversation.id 
-        console.log(`receiveActivity: called for '${conversationId}'`);
-        return next().then(() => {
-                console.log(`receiveActivity: completed for '${conversationId}'`);
-            });
-    }
-});
+```
+1st middleware layer's `OnProcessRequest()` before `await next()`
+    2nd middleware layer's `OnProcessRequest()` before `await next()`
+        Bot logic completes
+    2nd middleware layer's `OnProcessRequest()` after `await next()`
+1st middleware layer's `OnProcessRequest()` after `await next()`
 ```
 
-As you can see the logic for implementing `receiveActivity()` is basically identical to the logic for `contextCreated()`. The difference is really just when the two methods are called. The `receieveActivity()` method is called after **all** of the `contextCreated()` have been called so it's possible (and likely) that the context object has been extended to include a bunch of additional members and state. 
-
-### Implementing postActivity()
-Your middlewares `postActivity()` method is called anytime the context response queue is flushed. This will happen at least once just before the context object is disposed of but can also happen anytime the bot manually flushes the response queue. Lets update our logger to log out the number of activities the bot sends:
-
-```JavaScript
-bot.use({
-    contextCreated: (context, next) => {
-        const conversationId = context.conversationReference.conversation.id 
-        console.log(`contextCreated: called for '${conversationId}'`);
-        return next().then(() => {
-                console.log(`contextCreated: completed for '${conversationId}'`);
-            });
-    },
-    receiveActivity: (context, next) => {
-        const conversationId = context.conversationReference.conversation.id 
-        console.log(`receiveActivity: called for '${conversationId}'`);
-        return next().then(() => {
-                console.log(`receiveActivity: completed for '${conversationId}'`);
-            });
-    },
-    postActivity: (context, activities, next) => {
-        const conversationId = context.conversationReference.conversation.id 
-        console.log(`postActivity: called for '${conversationId} with ${activities.length} activities`);
-        return next().then(() => {
-                console.log(`postActivity: ${activities.length} activities sent for '${conversationId}'`);
-            }, (err) => {
-                console.error(`postActivity: error sending activities for '${conversationId}': ${err.toString()}`);
-                return err;
-            });
-    }
-});
-```
-
-The signature for `postActivity()` is a little different in that it gets passed an array of the activities being sent. Your middleware is free to inspect, modify, and even add/remove activites to & from the array.  The sample shows how to log errors that occur during the actual delivery of the activities to the user and while you could `catch()` the error and prevent it from propogating, as a best practice you should return the error down the chain so that other middleware can perform their own error handling logic. 
+Once all `onProcessRequest()` methods are complete, things aren't quite finished. Each `sendActivity()`, `updateActivity()`, and `deleteActivity()` called through this lifetime generates a new thread to manipulate the activity or respond to the user, so each of these activities is executing independently. Each activity being on it's own thread means the order of our responses is not guaranteed, particularly when one task may be more complex than another. It's important to note that normal concurrency and shared resource issues can arise.
 
 ### Short Circuiting Routing
-One thing you might want to do in middleware is to short circuit any further routing of a received activity. You can do that by simply not calling `next()` and instead return a resolved promise. Let's create a piece of middleware that will send a reply and prevent any further routing of the request anytime the user says "ping":
+In some cases, you may want to stop any further processing of the received activity, which we call short-circuiting. This is useful for cases where the middleware completely takes care of a request, provides an easy response for specific commands, or otherwise can handle an incoming request without the bot logic needing to see it.
+
+Let's create a piece of middleware that will send a reply and prevent any further routing of the request anytime the user says "ping":
 
 ```JavaScript
-bot.use({
-    receiveActivity: (context, next) => {
-        const utterance = (context.request.text || '').trim().toLowerCase();
-        if (utterance === 'ping') {
-            context.reply(`pong`);
-            return Promise.resolve();
-        } else {
-            return next();
-        }
+adapter.use(myMiddleware);
+adapter.use(async onProcessRequest (context, next) {
+    if(context.request.text === "ping"){
+        context.sendActivity("pong");
+        return;
     }
-});
+    else{
+        await next();
+    }
+}});
+adapter.use(myOtherMiddleware);
 ```
+
+In the sample above, when the user sends the message `ping`, the middleware will respond with `pong` and `return` instead of calling `next()`. In this case, all middlewares after this middleware will be skipped.
 
 ### Fallback Request Processing
-Another thing thing you might need to do is conditionally process a request should nothing else handle it. This is easily accomplished using the trailing edge of the `receiveActivity()` method in combination with the [context.responded](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.__global.botcontext.md#responded) property. Let's create a simple piece of middleware that automatically says "I didn't understand" should the bot fail to handle the request:
+Another thing you might need to do is conditionally process a request should nothing else handle it. This is easily accomplished using the trailing edge of the `onProcessActivity()` method in combination with the [context.responded](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.__global.botcontext.md#responded) property. Let's create a simple piece of middleware that automatically says "I didn't understand" should the bot fail to handle the request:
 
 ```JavaScript
-bot.use({
-    receiveActivity: (context, next) => {
-        return next().then(() => {
-                if (!context.responded) {
-                    context.reply(`I didn't understand`);
-                }
-            });
+adapter.use({async onProcessRequest (context, next) {
+    await next(); 
+    if(!context.responded){
+        context.sendActivity("I don't understand.");
     }
-});
+}});
 ```
+
+Note that this might not work in all cases, such as when other middleware might be able to respond to the user or when the bot receives a message correctly but does not reply. In that case, responding with an "I don't understand." would be misleading to users.
+
+### Adding activity handlers
+Handlers are useful when you need to do something every time that activity happens for the current context object. Handlers are often added as lambda expressions, which you'll see in this example. Here, we're adding an `onSendActivity()` handler within our middleware code, however handlers can be added in bot code as well.
+
+```javascript
+var messageSent = 0; //Count the number of messages the bot has sent so far.
+adapter.use({async onProcessRequest (context, next) {
+        await context.sendActivity("Preprocessing middleware. Messages sent: " + messageSent);
+        
+        // add a handler to the sendActivity pipeline
+        await context.onSendActivity(async (context, activity, next) => {
+            messageSent++;
+            await next();
+        })
+        await next();
+        await context.sendActivity("Post processing middleware. Total messages sent: " + messageSent);
+    }
+})
+```
+
+In this case, the `onSendActivity` handler simply increments the `messageSent` counter that tracks how many messages have been sent to the user.
+
+Unless otherwise intended, it is important to call `next()` within your handler, otherwise you will short-circuit the activity.
+
+Also, if you are defining the `onSendActivity` handler, do not call `context.sendActivity` from within that handler or an infinite loop will occur. 
