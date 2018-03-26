@@ -20,26 +20,39 @@ npm install --save botbuilder-choices@preview
 Asking the user a question is pretty simple. You'll need to add the [BotStateManager](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/classes/botbuilder.botstatemanager.md) and a [Storage](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.storage.md) provider to your bots middleware stack. This will give your the ability for your bot to remember that it just asked the user a question when the user replies with their answer:
 
 ```JavaScript
-const { BotStateManager, MemoryStorage } = require('botbuilder');
+const { BotFrameworkAdapter, ConversationState, MemoryStorage } = require('botbuilder');
+const restify = require('restify');
 
-const bot = new Bot(adapter)
-    .use(new MemoryStorage())
-    .use(new BotStateManager())
-    .onReceive((context) => {
+// Create adapter (it's ok for MICROSOFT_APP_ID and MICROSOFT_APP_PASSWORD to be blank for now)  
+const adapter = new botbuilder.BotFrameworkAdapter({ 
+    appId: process.env.MICROSOFT_APP_ID, 
+    appPassword: process.env.MICROSOFT_APP_PASSWORD 
+});
+
+// Add conversation state middleware
+const conversationState = new ConversationState(new MemoryStorage()); 
+adapter.use(conversationState);
+
+// Listen for incoming requests 
+server.post('/api/messages', (req, res) => {
+    // Route received request to adapter for processing
+    adapter.processRequest(req, res, (context) => {
         if (context.request.type === 'message') {
-            if (context.state.conversation.prompt === undefined) {
+            const state = conversationState.get(context);
+            if (state.prompt === undefined) {
                 // Prompt user for their name
-                context.state.conversation.prompt = 'name';
-                context.reply(`Hi. What's your name?`);
+                state.prompt = 'name';
+                return context.sendActivity(`Hi. What's your name?`);
             } else {
                 // Save their answer
                 const name = context.request.text;
-                context.state.user.name = name;
-                context.state.conversation.prompt = undefined;
-                context.reply(`Nice to meet you ${name}`);
+                state.name = name;
+                state.prompt = undefined;
+                return context.sendActivity(`Nice to meet you ${name}`);
             }
         }
     });
+});
 ``` 
 
 On the first turn with the user the `prompt` field will be `undefined` so we simply set it and ask the user for their name. When the user replies, the `prompt` field will be set so we'll fall through to the else block where we save their response. 
