@@ -2,11 +2,7 @@ While the v4 SDK no longer includes a built-in prompt system, a couple of helper
 
 - [Installing Packages](#installing-packages)
 - [Asking Questions](#asking-questions)
-- [Recognizing Numbers](#recognizing-numbers)
-- [Recognizing Booleans](#recognizing-booleans)
-- [Recognizing Datetime](#recognizing-datetime)
-- [Recognizing Attachments](#recognizing-attachments)
-- [Prompting for Choices](#prompting-for-choices)
+- [Using Prompts](#using-prompts)
 
 ### Installing Packages
 Use npm to add these libraries to your bots package.json file:
@@ -92,160 +88,54 @@ server.post('/api/messages', (req, res) => {
 
 There are any number of other approaches you could take to tracking where this bot is conversationally with the user, but they will all likely build off this simple pattern.
 
-### Recognizing Numbers
-The [Microsoft/Recognizers-Text](https://github.com/Microsoft/Recognizers-Text) project on GitHub, makes the built-in entity recognizers that [LUIS](https://www.luis.ai/home) uses available for use in your own bot. For JavaScript these are available for install via npm as part of the `@microsoft/recognizers-text-suite` package. Detailed samples are available on the projects GitHub repo but I'll show a few code snippets for some of the more common usage patterns.
-
-Recognizing numbers in both numerical ("100") and word ("one hundred") is easily accomplished using the NumberModel:
+### Using Prompts
+The `botbuilder-prompts` package provides a number of helper functions to assist with prompting the user for specific types of information.  The [createNumberPrompt()](/Microsoft/botbuilder-js/tree/master/doc/botbuilder-prompts#createnumberprompt) function, for instance, will return a [NumberPrompt](/Microsoft/botbuilder-js/blob/master/doc/botbuilder-prompts/interfaces/botbuilder_prompts.numberprompt.md) that can be used to ask the user to enter a number.  This will recognize numbers in a users reply in both numerical ("100") and word ("one hundred") form:
 
 ```JavaScript
-const Recognizers = require('@microsoft/recognizers-text-number');
+const { createNumberPrompt } = require('botbuilder-prompts');
 
-const numberModel = Recognizers.NumberRecognizer.instance.getNumberModel("en-us");
+// Create age prompt
+const agePrompt = createNumberPrompt();
 
-const bot = new Bot(adapter)
-    .use(new MemoryStorage())
-    .use(new BotStateManager())
-    .onReceive((context) => {
+// Listen for incoming requests 
+server.post('/api/messages', (req, res) => {
+    // Route received request to adapter for processing
+    adapter.processRequest(req, res, (context) => {
         if (context.request.type === 'message') {
-            if (context.state.conversation.prompt === undefined) {
-                // Prompt user for a number
-                context.state.conversation.prompt = 'number';
-                context.reply(`Enter a number.`);
-            } else if (context.state.conversation.prompt === 'number') {
-                // Recognize number
-                const results = numberModel.parse(context.request.text);
-                if (results.length > 0 && results[0].resolution) {
-                    const value = parseInt(results[0].resolution.value);
-                    context.reply(`You entered: ${value}`);
-                    delete context.state.conversation.prompt;
-                } else {
-                    context.reply(`Invalid number. Enter a number.`);
-                }
+            const state = conversationState.get(context);
+            if (state.prompt === undefined) {
+                // Prompt user for their age
+                state.prompt = 'age';
+                return agePrompt.prompt(`Hi. How old are you?`);
+            } else {
+                // Attempt to recognize the users response
+                return agePrompt.recognize(context).then((age) => {
+                     if (age !== undefined) {
+                          // Save their answer
+                          state.age = age;
+                          state.prompt = undefined;
+                          return context.sendActivity(`An old soul I see :)`);
+                     } else {
+                          return agePrompt.prompt(`I'm sorry I didn't understand. Please enter an age between 1 and 100.`);
+                     }
+                });
             }
         }
     });
-``` 
-
-### Recognizing Booleans
-You can use the BooleanModel to recognize yes/no responses as boolean true/false:
-
-```JavaScript
-const Recognizers = require('@microsoft/recognizers-text-options');
-
-const booleanModel = Recognizers.OptionsRecognizer.instance.getBooleanModel('en-us');
-
-const bot = new Bot(adapter)
-    .use(new MemoryStorage())
-    .use(new BotStateManager())
-    .onReceive((context) => {
-        if (context.request.type === 'message') {
-            if (context.state.conversation.prompt === undefined) {
-                // Prompt user for a boolean
-                context.state.conversation.prompt = 'boolean';
-                context.reply(`Say "yes" or "no".`);
-            } else if (context.state.conversation.prompt === 'boolean') {
-                // Recognize boolean
-                const results = booleanModel.parse(context.request.text);
-                if (results.length > 0 && results[0].resolution) {
-                    const value = results[0].resolution.value;
-                    context.reply(`You entered: ${value}`);
-                    delete context.state.conversation.prompt;
-                } else {
-                    context.reply(`Not recognized. Say "yes" or "no".`);
-                }
-            }
-        }
-    });
+});
 ```
 
-### Recognizing Datetime
-The DateTimeModel recognizes a wide range of date and time expressions and is compatible with LUIS's [datetimev2 entities](https://docs.microsoft.com/en-us/azure/cognitive-services/luis/pre-builtentities#use-a-prebuilt-datetimev2-entity):
+This sample follows our basic pattern for asking a user questions but adds in the `NumberPrompt` helper to assist with recognizing their response.  While it's advised to send the prompt using `NumberPrompt.prompt()` it's not actually required so you're fine prompting the user using `context.sendActivity()` and then just using `NumberPrompt.recognize()` to parse their response.
+
+One issue with our current age prompt sample is that it will let the user enter any number (negative or positive) for an age.  If we want to restrict their input to be between say 1 and 100 we can add a custom validator callback to our prompt:
 
 ```JavaScript
-const Recognizers = require('@microsoft/recognizers-text-date-time');
+const agePrompt = createNumberPrompt((context, value) => {
+     if (value !== undefined && value >= 1 && value <= 100) {
+          return Match.floor(value);
+     } 
+     return undefined;
+});
+```  
 
-const dateTimeModel = Recognizers.DateTimeRecognizer.instance.getDateTimeModel('en-us');
-
-const bot = new Bot(adapter)
-    .use(new MemoryStorage())
-    .use(new BotStateManager())
-    .onReceive((context) => {
-        if (context.request.type === 'message') {
-            if (context.state.conversation.prompt === undefined) {
-                // Prompt user for a datetime
-                context.state.conversation.prompt = 'datetime';
-                context.reply(`Enter a date or time.`);
-            } else if (context.state.conversation.prompt === 'datetime') {
-                // Recognize datetime
-                const results = dateTimeModel.parse(context.request.text);
-                if (results.length > 0 && results[0].resolution) {
-                    const values = results[0].resolution.values;
-                    context.reply(`Date recognized: ${JSON.stringify(values)}`);
-                    delete context.state.conversation.prompt;
-                } else {
-                    context.reply(`Invalid date. Enter a date or time.`);
-                }
-            }
-        }
-    });
-```
-
-### Recognizing Attachments
-Prompting the user to upload an image and then recognizing the uploaded attachment is simply a matter of looking at the `context.request.attachments` field instead of `context.request.text`:
-
-```JavaScript
-const bot = new Bot(adapter)
-    .use(new MemoryStorage())
-    .use(new BotStateManager())
-    .onReceive((context) => {
-        if (context.request.type === 'message') {
-            if (context.state.conversation.prompt === undefined) {
-                // Prompt user for an image
-                context.state.conversation.prompt = 'image';
-                context.reply(`Send me an image.`);
-            } else if (context.state.conversation.prompt === 'image') {
-                // Recognize uploaded attachment
-                const attachments = context.request.attachments || [];
-                if (attachments.length > 0) {
-                    context.reply(`You uploaded ${attachments.length} image(s)`);
-                    delete context.state.conversation.prompt;
-                } else {
-                    context.reply(`I didn't get anything. Please upload an image.`);
-                }
-            }
-        }
-    });
-```
-
-### Prompting for Choices
-With the [botbuilder-choices](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-choices/README.md) package you can use the [ChoiceStyler](https://github.com/Microsoft/botbuilder-js/tree/master/doc/botbuilder-choices/classes/botbuilder_choices.choicestyler.md) to generate a rich prompt with a dynamically formatted list of choices and the [recognizeChoices()](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-choices/README.md#recognizechoices) function to then identify the users selection:
-
-```JavaScript
-const { ChoiceStyler, recognizeChoices } = require('botbuilder-choices');
-
-const choices = ['red', 'green', 'blue'];
-
-const bot = new Bot(adapter)
-    .use(new MemoryStorage())
-    .use(new BotStateManager())
-    .onReceive((context) => {
-        if (context.request.type === 'message') {
-            if (context.state.conversation.prompt === undefined) {
-                // Prompt user for a choice
-                context.state.conversation.prompt = 'choice';
-                const prompt = ChoiceStyler.forChannel(context, choices, `Pick a color`);
-                context.reply(prompt);
-            } else if (context.state.conversation.prompt === 'choice') {
-                // Recognize choice
-                const results = recognizeChoices(context.request.text, choices);
-                if (results.length > 0) {
-                    const choice = results[0].resolution;
-                    context.reply(`Choice recognized: ${JSON.stringify(choice)}`);
-                    delete context.state.conversation.prompt;
-                } else {
-                    context.reply(ChoiceStyler.forChannel(context, choices, `I didn't get that. Pick a color`));
-                }
-            }
-        }
-    });
-``` 
+When `recognize()` is called on a prompt with a custom validator, the prompt will recognize the users input as normal but the value recognized will be passed to the validator function before its returned to the caller.  The validator is free to perform any post processing it wants. In our example we're both verifying that the input is between 1 and 100 and then we're rounding off recognized value to an Integer before returning it to the caller.    
