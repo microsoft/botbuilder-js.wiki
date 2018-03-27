@@ -83,15 +83,12 @@ server.post('/api/messages', (req, res) => {
     // Route received request to adapter for processing
     adapter.processRequest(req, res, (context) => {
         if (context.request.type === 'message') {
-            return routeMessage(context).then((handled) => {
+            return qna.answer(context).then((handled) => {
                 if (!handled) {
-                    return qna.answer(context).then((handled) => {
-                        if (!handled) {
-                            return context.sendActivity(`I'm sorry. I didn't understand.`);
-                        }
-                    });
-                } 
+                    return context.sendActivity(`I'm sorry. I didn't understand.`);
+                }
             });
+    
         }
     });
 });
