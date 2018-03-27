@@ -93,3 +93,24 @@ server.post('/api/messages', (req, res) => {
     });
 });
 ```
+
+Another way to customize the QnA Maker is with`qna.generateAnswer()` . This method allows you to choose how to respond with an answer as well as what to do when there is no suitable answer to the question.  
+
+```JavaScript
+// Listen for incoming requests 
+server.post('/api/messages', (req, res) => {
+    // Route received request to adapter for processing
+    adapter.processRequest(req, res, (context) => {
+        if (context.request.type === 'message') {
+            return qna.generateAnswer(context.request.text).then((results) => {
+                if (results && results.length > 0) {
+                    return context.sendActivity(results[0].answer);
+                } else {
+                    return context.sendActivity(`I don't know.`);
+                }
+            })
+    
+        }
+    });
+});
+```
