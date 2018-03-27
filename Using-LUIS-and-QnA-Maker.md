@@ -69,19 +69,30 @@ const qna = new QnAMaker({
 });
 ```
 
-From within your bots logic call [getAnswers()](/botbuilder-ai/classes/botbuilder_ai.qnamaker.md#getanswers) to query your knowledge base:
+You can configure your bot to automatically call QNA maker as your bots fallback request processing logic by simply adding it to your bots middleware stack:
 
 ```JavaScript
-const bot = new Bot(adapter)
-    .onReceive((context) => {
-        const utterance = context.request.text || '';
-        return qna.getAnswers(utterance)
-            .then((results) => {
-                if (results && results.length > 0) {
-                    context.reply(results[0].answer);
-                } else {
-                    context.reply(`I don't know.`);
-                }
+adapter.use(qna);
+```
+
+This will only call QnA Maker after all of your bots main logic runs and only if nothing else in your bot has replied to the user.  For even more control over how and when QnA Maker is called, you can call `qna.answer()` directly from within your bots logic instead of installing it as a piece of middleware:
+
+```JavaScript
+// Listen for incoming requests 
+server.post('/api/messages', (req, res) => {
+    // Route received request to adapter for processing
+    adapter.processRequest(req, res, (context) => {
+        if (context.request.type === 'message') {
+            return routeMessage(context).then((handled) => {
+                if (!handled) {
+                    return qna.answer(context).then((handled) => {
+                        if (!handled) {
+                            return context.sendActivity(`I'm sorry. I didn't understand.`');
+                        }
+                    });
+                } 
             });
+        }
     });
+});
 ```
