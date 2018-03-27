@@ -3,6 +3,8 @@ While the v4 SDK no longer includes a built-in prompt system, a couple of helper
 - [Installing Packages](#installing-packages)
 - [Asking Questions](#asking-questions)
 - [Using Prompts](#using-prompts)
+- [Input validation](#input-validation)
+- [Prompt types](#prompt-types)
 
 ### Installing Packages
 Use npm to add these libraries to your bots package.json file:
@@ -13,7 +15,7 @@ npm install --save botbuilder-prompts@preview
 ```
 
 ### Asking Questions
-Asking the user a question is pretty simple. You'll need to add the [ConversationState](/Microsoft/botbuilder-js/blob/master/doc/botbuilder/classes/botbuilder.conversationstate.md) class to your bots middleware stack. This will give your the ability for your bot to remember that it just asked the user a question when the user replies with their answer:
+Asking the user a question is pretty simple. You'll need to add the [ConversationState](/Microsoft/botbuilder-js/blob/master/doc/botbuilder/classes/botbuilder.conversationstate.md) class to your bots middleware stack. This will give you the ability for your bot to remember that it just asked the user a question when the user replies with their answer:
 
 ```JavaScript
 const { BotFrameworkAdapter, ConversationState, MemoryStorage } = require('botbuilder');
@@ -127,6 +129,7 @@ server.post('/api/messages', (req, res) => {
 
 This sample follows our basic pattern for asking a user questions but adds in the `NumberPrompt` helper to assist with recognizing their response.  While it's advised to send the prompt using `NumberPrompt.prompt()` it's not actually required so you're fine prompting the user using `context.sendActivity()` and then just using `NumberPrompt.recognize()` to parse their response.
 
+### Input validation
 One issue with our current age prompt sample is that it will let the user enter any number (negative or positive) for an age.  If we want to restrict their input to be between say 1 and 100 we can add a custom validator callback to our prompt:
 
 ```JavaScript
@@ -140,4 +143,13 @@ const agePrompt = createNumberPrompt((context, value) => {
 
 When `recognize()` is called on a prompt with a custom validator, the prompt will recognize the users input as normal but the value recognized will be passed to the validator function before its returned to the caller.  The validator is free to perform any post processing it wants. In our example we're both verifying that the input is between 1 and 100 and then we're rounding off recognized value to an Integer before returning it to the caller.
 
-In addition to `createNumberPrompt()` there are also [createAttachmentPrompt()](/Microsoft/botbuilder-js/blob/master/doc/botbuilder-prompts/README.md#createattachmentprompt), [createChoicePrompt()](/Microsoft/botbuilder-js/blob/master/doc/botbuilder-prompts/README.md#createchoiceprompt), [createConfirmPrompt()](/Microsoft/botbuilder-js/blob/master/doc/botbuilder-prompts/README.md#createconfirmprompt), [createDatetimePrompt()](/Microsoft/botbuilder-js/blob/master/doc/botbuilder-prompts/README.md#createdatetimeprompt), and [createTextPrompt()](/Microsoft/botbuilder-js/blob/master/doc/botbuilder-prompts/README.md#createtextprompt) functions which allow you to create prompts of various types.  These all follow the same basic usage pattern as above.
+### Prompt types
+The `botbuilder-prompts` package comes with these predefine prompt types:
+* [createNumberPrompt()](/Microsoft/botbuilder-js/blob/master/doc/botbuilder-prompts/README.md#createnumberprompt) 
+* [createAttachmentPrompt()](/Microsoft/botbuilder-js/blob/master/doc/botbuilder-prompts/README.md#createattachmentprompt)
+* [createChoicePrompt()](/Microsoft/botbuilder-js/blob/master/doc/botbuilder-prompts/README.md#createchoiceprompt)
+* [createConfirmPrompt()](/Microsoft/botbuilder-js/blob/master/doc/botbuilder-prompts/README.md#createconfirmprompt)
+* [createDatetimePrompt()](/Microsoft/botbuilder-js/blob/master/doc/botbuilder-prompts/README.md#createdatetimeprompt) 
+* [createTextPrompt()](/Microsoft/botbuilder-js/blob/master/doc/botbuilder-prompts/README.md#createtextprompt) 
+
+All these prompt types follow the same basic usage pattern as the one presented in the samples above.
