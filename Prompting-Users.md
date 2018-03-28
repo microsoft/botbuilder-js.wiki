@@ -108,7 +108,7 @@ server.post('/api/messages', (req, res) => {
             if (state.prompt === undefined) {
                 // Prompt user for their age
                 state.prompt = 'age';
-                return agePrompt.prompt(`Hi. How old are you?`);
+                return agePrompt.prompt(context, `Hi. How old are you?`);
             } else {
                 // Attempt to recognize the users response
                 return agePrompt.recognize(context).then((age) => {
