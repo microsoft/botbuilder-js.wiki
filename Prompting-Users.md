@@ -28,7 +28,7 @@ server.listen(process.env.port || process.env.PORT || 3978, function () {
 });
 
 // Create adapter (it's ok for MICROSOFT_APP_ID and MICROSOFT_APP_PASSWORD to be blank for now)  
-const adapter = new botbuilder.BotFrameworkAdapter({ 
+const adapter = new BotFrameworkAdapter({ 
     appId: process.env.MICROSOFT_APP_ID, 
     appPassword: process.env.MICROSOFT_APP_PASSWORD 
 });
