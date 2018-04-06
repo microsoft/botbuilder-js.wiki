@@ -141,7 +141,7 @@ One issue with our current age prompt sample is that it will let the user enter 
 ```JavaScript
 const agePrompt = createNumberPrompt((context, value) => {
      if (value !== undefined && value >= 1 && value <= 100) {
-          return Match.floor(value);
+          return Math.floor(value);
      } 
      return undefined;
 });
