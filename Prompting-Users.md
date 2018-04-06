@@ -21,6 +21,12 @@ Asking the user a question is pretty simple. You'll need to add the [Conversatio
 const { BotFrameworkAdapter, ConversationState, MemoryStorage } = require('botbuilder');
 const restify = require('restify');
 
+// Create server
+let server = restify.createServer();
+server.listen(process.env.port || process.env.PORT || 3978, function () {
+    console.log(`${server.name} listening to ${server.url}`);
+});
+
 // Create adapter (it's ok for MICROSOFT_APP_ID and MICROSOFT_APP_PASSWORD to be blank for now)  
 const adapter = new botbuilder.BotFrameworkAdapter({ 
     appId: process.env.MICROSOFT_APP_ID, 
