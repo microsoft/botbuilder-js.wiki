@@ -67,8 +67,8 @@ This pattern can easily be extended to ask the user a sequence of questions:
 // Listen for incoming requests 
 server.post('/api/messages', (req, res) => {
     // Route received request to adapter for processing
-    adapter.processRequest(req, res, (context) => {
-        if (context.request.type === 'message') {
+    adapter.processActivity(req, res, (context) => {
+        if (context.activity.type === 'message') {
             const state = conversationState.get(context);
             if (state.prompt === undefined) {
                 // Prompt user for their name
@@ -76,7 +76,7 @@ server.post('/api/messages', (req, res) => {
                 return context.sendActivity(`Hi. What's your name?`);
             } else if (state.prompt === 'name') {
                 // Save their answer
-                const name = context.request.text;
+                const name = context.activity.text;
                 state.name = name;
 
                 // Prompt for their location
@@ -84,7 +84,7 @@ server.post('/api/messages', (req, res) => {
                 return context.sendActivity(`Nice to meet you ${name}. Where do you live?`);
             } else {
                 // Save their answer
-                const location = context.request.text;
+                const location = context.activity.text;
                 state.location = location;
                 state.prompt = undefined;
                 return context.sendActivity(`Oh... I've heard of ${location}. It sounds like a lovely place.`);
