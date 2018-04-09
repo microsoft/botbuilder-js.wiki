@@ -37,11 +37,19 @@ const adapter = new botbuilder.BotFrameworkAdapter({
     appPassword: process.env.MICROSOFT_APP_PASSWORD 
 });
 
+adapter.use({
+    async onTurn (context, next) {
+        await context.sendActivity("Preprocessing middleware 1.");
+        await next();
+        await context.sendActivity("Post processing middleware 1.");
+    }
+})
+
 // Listen for incoming requests 
 server.post('/api/messages', (req, res) => {
     // Route received request to adapter for processing
-    adapter.processRequest(req, res, (context) => {
-        if (context.request.type === 'message') {
+    adapter.processActivity(req, res, (context) => {
+        if (context.activity.type === 'message') {
             return context.sendActivity(`Hello World!`);
         }
     });
