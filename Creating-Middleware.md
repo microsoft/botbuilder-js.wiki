@@ -28,7 +28,7 @@ const adapter = new botbuilder.BotFrameworkAdapter({
 const conversationState = new botbuilder.ConversationState(new botbuilder.MemoryStorage());
 adapter.use(conversationState);
 adapter.use({
-     async onProcessRequest (context, next) {
+     async onTurn(context, next) {
          await context.sendActivity("Preprocessing middleware 1.");
          await next();
          await context.sendActivity("Post processing middleware 1.");
@@ -46,7 +46,7 @@ To implement your own middle, first define your middleware logic:
 
 ```javascript
 class myMiddleware {
-    async onProcessRequest (context, next) {
+    async onTurn(context, next) {
         await context.sendActivity("Preprocessing middleware 1.");
         await next();
         await context.sendActivity("Post processing middleware 1.");
