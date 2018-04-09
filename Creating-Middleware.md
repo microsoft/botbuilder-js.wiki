@@ -94,7 +94,7 @@ Let's create a piece of middleware that will send a reply and prevent any furthe
 
 ```JavaScript
 adapter.use(myMiddleware);
-adapter.use(async onProcessRequest (context, next) {
+adapter.use(async onTurn(context, next) {
     if(context.request.text === "ping"){
         context.sendActivity("pong");
         return;
@@ -112,7 +112,7 @@ In the sample above, when the user sends the message `ping`, the middleware will
 Another thing you might need to do is conditionally process a request should nothing else handle it. This is easily accomplished using the trailing edge of the `onProcessActivity()` method in combination with the [context.responded](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.__global.botcontext.md#responded) property. Let's create a simple piece of middleware that automatically says "I didn't understand" should the bot fail to handle the request:
 
 ```JavaScript
-adapter.use({async onProcessRequest (context, next) {
+adapter.use({async onTurn(context, next) {
     await next(); 
     if(!context.responded){
         context.sendActivity("I don't understand.");
@@ -127,7 +127,7 @@ Handlers are useful when you need to do something every time that activity happe
 
 ```javascript
 var messageSent = 0; //Count the number of messages the bot has sent so far.
-adapter.use({async onProcessRequest (context, next) {
+adapter.use({async onTurn(context, next) {
         await context.sendActivity("Preprocessing middleware. Messages sent: " + messageSent);
         
         // add a handler to the sendActivity pipeline
