@@ -81,11 +81,11 @@ This will only call QnA Maker after all of your bots main logic runs and only if
 // Listen for incoming requests 
 server.post('/api/messages', (req, res) => {
     // Route received request to adapter for processing
-    adapter.processRequest(req, res, (context) => {
-        if (context.request.type === 'message') {
-            return qna.answer(context).then((handled) => {
+    adapter.processActivity(req, res, async (context) => {
+        if (context.activity.type === 'message') {
+            await qna.answer(context).then((handled) => {
                 if (!handled) {
-                    return context.sendActivity(`I'm sorry. I didn't understand.`);
+                    await context.sendActivity(`I'm sorry. I didn't understand.`);
                 }
             });
     
