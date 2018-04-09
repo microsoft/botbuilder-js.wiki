@@ -100,15 +100,15 @@ Another way to customize the QnA Maker is with`qna.generateAnswer()` . This meth
 // Listen for incoming requests 
 server.post('/api/messages', (req, res) => {
     // Route received request to adapter for processing
-    adapter.processRequest(req, res, (context) => {
-        if (context.request.type === 'message') {
-            return qna.generateAnswer(context.request.text).then((results) => {
+    adapter.processActivity(req, res, async (context) => {
+        if (context.activity.type === 'message') {
+            // FOR MORE CUSTOMIZATION
+            var results = await qna.generateAnswer(context.activity.text);
                 if (results && results.length > 0) {
-                    return context.sendActivity(results[0].answer);
+                    await context.sendActivity(results[0].answer);
                 } else {
-                    return context.sendActivity(`I don't know.`);
+                    await context.sendActivity(`I don't know.`);
                 }
-            })
     
         }
     });
