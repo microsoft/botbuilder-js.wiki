@@ -37,8 +37,8 @@ You can then access the results of the LUIS call from within your bots logic:
 // Listen for incoming requests 
 server.post('/api/messages', (req, res) => {
     // Route received request to adapter for processing
-    adapter.processRequest(req, res, async (context) => {
-        if (context.request.type === 'message') {
+    adapter.processActivity(req, res, async (context) => {
+        if (context.activity.type === 'message') {
             const results = model.get(context);
             switch (LuisRecognizer.topIntent(results)) {
                 case 'Weather':
