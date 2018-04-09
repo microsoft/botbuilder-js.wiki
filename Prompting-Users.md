@@ -40,19 +40,19 @@ adapter.use(conversationState);
 // Listen for incoming requests 
 server.post('/api/messages', (req, res) => {
     // Route received request to adapter for processing
-    adapter.processActivity(req, res, (context) => {
+    adapter.processActivity(req, res, async (context) => {
         if (context.activity.type === 'message') {
             const state = conversationState.get(context);
             if (state.prompt === undefined) {
                 // Prompt user for their name
                 state.prompt = 'name';
-                return context.sendActivity(`Hi. What's your name?`);
+                await context.sendActivity(`Hi. What's your name?`);
             } else {
                 // Save their answer
                 const name = context.activity.text;
                 state.name = name;
                 state.prompt = undefined;
-                return context.sendActivity(`Nice to meet you ${name}`);
+                await context.sendActivity(`Nice to meet you ${name}`);
             }
         }
     });
@@ -67,13 +67,13 @@ This pattern can easily be extended to ask the user a sequence of questions:
 // Listen for incoming requests 
 server.post('/api/messages', (req, res) => {
     // Route received request to adapter for processing
-    adapter.processActivity(req, res, (context) => {
+    adapter.processActivity(req, res, async (context) => {
         if (context.activity.type === 'message') {
             const state = conversationState.get(context);
             if (state.prompt === undefined) {
                 // Prompt user for their name
                 state.prompt = 'name';
-                return context.sendActivity(`Hi. What's your name?`);
+                await context.sendActivity(`Hi. What's your name?`);
             } else if (state.prompt === 'name') {
                 // Save their answer
                 const name = context.activity.text;
@@ -81,13 +81,13 @@ server.post('/api/messages', (req, res) => {
 
                 // Prompt for their location
                 state.prompt = 'location';
-                return context.sendActivity(`Nice to meet you ${name}. Where do you live?`);
+                await context.sendActivity(`Nice to meet you ${name}. Where do you live?`);
             } else {
                 // Save their answer
                 const location = context.activity.text;
                 state.location = location;
                 state.prompt = undefined;
-                return context.sendActivity(`Oh... I've heard of ${location}. It sounds like a lovely place.`);
+                await context.sendActivity(`Oh... I've heard of ${location}. It sounds like a lovely place.`);
             }
         }
     });
