@@ -99,6 +99,11 @@ There are any number of other approaches you could take to tracking where this b
 ### Using Prompts
 The `botbuilder-prompts` package provides a number of helper functions to assist with prompting the user for specific types of information.  The [createNumberPrompt()](/Microsoft/botbuilder-js/tree/master/doc/botbuilder-prompts#createnumberprompt) function, for instance, will return a [NumberPrompt](/Microsoft/botbuilder-js/blob/master/doc/botbuilder-prompts/interfaces/botbuilder_prompts.numberprompt.md) that can be used to ask the user to enter a number.  This will recognize numbers in a users reply in both numerical ("100") and word ("one hundred") form:
 
+Add the botbuilder-prompts package:
+```JavaScript
+npm install --save botbuilder@preview
+```
+
 ```JavaScript
 const { createNumberPrompt } = require('botbuilder-prompts');
 
@@ -108,23 +113,23 @@ const agePrompt = createNumberPrompt();
 // Listen for incoming requests 
 server.post('/api/messages', (req, res) => {
     // Route received request to adapter for processing
-    adapter.processRequest(req, res, (context) => {
-        if (context.request.type === 'message') {
+    adapter.processActivity(req, res, async (context) => {
+        if (context.activity.type === 'message') {
             const state = conversationState.get(context);
             if (state.prompt === undefined) {
                 // Prompt user for their age
                 state.prompt = 'age';
-                return agePrompt.prompt(context, `Hi. How old are you?`);
+                await agePrompt.prompt(context, `Hi. How old are you?`);
             } else {
                 // Attempt to recognize the users response
-                return agePrompt.recognize(context).then((age) => {
+                await agePrompt.recognize(context).then( async (age) => {
                      if (age !== undefined) {
                           // Save their answer
                           state.age = age;
                           state.prompt = undefined;
-                          return context.sendActivity(`An old soul I see :)`);
+                          await context.sendActivity(`An old soul I see :)`);
                      } else {
-                          return agePrompt.prompt(`I'm sorry I didn't understand. Please enter an age between 1 and 100.`);
+                          await agePrompt.prompt(`I'm sorry I didn't understand. Please enter an age between 1 and 100.`);
                      }
                 });
             }
