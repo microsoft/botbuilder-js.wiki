@@ -38,7 +38,7 @@ adapter.use({
 
 ### Implementing your own Middleware
 
-Each piece of middleware inherits from `Middleware` and always implements `onProcessRequest()`, which is run on every activity that gets sent to your bot. For each piece of middleware added, `onProcessRequest()` gets a chance to modify the context object or perform a task, such as logging, before allowing other middleware or bot logic to interact with the context object as it continues down the pipeline.
+Each piece of middleware inherits from `Middleware` and always implements `onTurn()`, which is run on every activity that gets sent to your bot. For each piece of middleware added, `onTurn()` gets a chance to modify the context object or perform a task, such as logging, before allowing other middleware or bot logic to interact with the context object as it continues down the pipeline.
 
 To implement your own middle, first define your middleware logic:
 
@@ -73,19 +73,19 @@ adapter.use(myMiddleware);
 ### BotContext Lifetime 
 The [BotContext](https://github.com/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.__global.botcontext.md) object is a key component that your bot uses to persist conversation state and to communicate with the user. Every time a new activity comes in, a new context object is created and is sent through the middleware pipeline.
 
-For each activity, the middleware is executed in the order in which it was added to your bot application. The middleware class implements `onProcessRequest` method of the `Middleware` interface. The code enters the `onProcessRequest()` of the first middleware until it encounters `await next()`, at which point it passes execution to the `onProcessRequest()` method of the second middleware. When that second layer encounters `await next()` it passes it onto the third layer, and so on.
+For each activity, the middleware is executed in the order in which it was added to your bot application. The middleware class implements `onTurn` method of the `Middleware` interface. The code enters the `onTurn()` of the first middleware until it encounters `await next()`, at which point it passes execution to the `onTurn()` method of the second middleware. When that second layer encounters `await next()` it passes it onto the third layer, and so on.
 
-After the last layer executes `await next()`, the bot specific logic runs, and then execution continues after that `await next()` command and continues until `onProcessRequest()` completes, at which point execution is passed back up the stack to the previous layer just after it's `await next()` command.
+After the last layer executes `await next()`, the bot specific logic runs, and then execution continues after that `await next()` command and continues until `onTurn()` completes, at which point execution is passed back up the stack to the previous layer just after it's `await next()` command.
 
 ```
-1st middleware layer's `OnProcessRequest()` before `await next()`
-    2nd middleware layer's `OnProcessRequest()` before `await next()`
+1st middleware layer's `onTurn()` before `await next()`
+    2nd middleware layer's `onTurn()` before `await next()`
         Bot logic completes
-    2nd middleware layer's `OnProcessRequest()` after `await next()`
-1st middleware layer's `OnProcessRequest()` after `await next()`
+    2nd middleware layer's `onTurn()` after `await next()`
+1st middleware layer's `onTurn()` after `await next()`
 ```
 
-Once all `onProcessRequest()` methods are complete, things aren't quite finished. Each `sendActivity()`, `updateActivity()`, and `deleteActivity()` called through this lifetime generates a new thread to manipulate the activity or respond to the user, so each of these activities is executing independently. Each activity being on it's own thread means the order of our responses is not guaranteed, particularly when one task may be more complex than another. It's important to note that normal concurrency and shared resource issues can arise.
+Once all `onTurn()` methods are complete, things aren't quite finished. Each `sendActivity()`, `updateActivity()`, and `deleteActivity()` called through this lifetime generates a new thread to manipulate the activity or respond to the user, so each of these activities is executing independently. Each activity being on it's own thread means the order of our responses is not guaranteed, particularly when one task may be more complex than another. It's important to note that normal concurrency and shared resource issues can arise.
 
 ### Short Circuiting Routing
 In some cases, you may want to stop any further processing of the received activity, which we call short-circuiting. This is useful for cases where the middleware completely takes care of a request, provides an easy response for specific commands, or otherwise can handle an incoming request without the bot logic needing to see it.
@@ -109,7 +109,7 @@ adapter.use(myOtherMiddleware);
 In the sample above, when the user sends the message `ping`, the middleware will respond with `pong` and `return` instead of calling `next()`. In this case, all middlewares after this middleware will be skipped.
 
 ### Fallback Request Processing
-Another thing you might need to do is conditionally process a request should nothing else handle it. This is easily accomplished using the trailing edge of the `onProcessActivity()` method in combination with the [context.responded](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.__global.botcontext.md#responded) property. Let's create a simple piece of middleware that automatically says "I didn't understand" should the bot fail to handle the request:
+Another thing you might need to do is conditionally process a request should nothing else handle it. This is easily accomplished using the trailing edge of the `onTurn()` method in combination with the [context.responded](/Microsoft/botbuilder-js/tree/master/doc/botbuilder/interfaces/botbuilder.__global.botcontext.md#responded) property. Let's create a simple piece of middleware that automatically says "I didn't understand" should the bot fail to handle the request:
 
 ```JavaScript
 adapter.use({async onTurn(context, next) {
