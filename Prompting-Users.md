@@ -43,7 +43,7 @@ server.post('/api/messages', (req, res) => {
     adapter.processActivity(req, res, async (context) => {
         if (context.activity.type === 'message') {
             const state = conversationState.get(context);
-            if (state.prompt === undefined) {
+            if (!('prompt' in state)) {
                 // Prompt user for their name
                 state.prompt = 'name';
                 await context.sendActivity(`Hi. What's your name?`);
@@ -70,7 +70,7 @@ server.post('/api/messages', (req, res) => {
     adapter.processActivity(req, res, async (context) => {
         if (context.activity.type === 'message') {
             const state = conversationState.get(context);
-            if (state.prompt === undefined) {
+            if (!('prompt' in state)) {
                 // Prompt user for their name
                 state.prompt = 'name';
                 await context.sendActivity(`Hi. What's your name?`);
@@ -116,7 +116,7 @@ server.post('/api/messages', (req, res) => {
     adapter.processActivity(req, res, async (context) => {
         if (context.activity.type === 'message') {
             const state = conversationState.get(context);
-            if (state.prompt === undefined) {
+            if (!('prompt' in state)) {
                 // Prompt user for their age
                 state.prompt = 'age';
                 await agePrompt.prompt(context, `Hi. How old are you?`);
