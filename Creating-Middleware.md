@@ -94,8 +94,8 @@ Let's create a piece of middleware that will send a reply and prevent any furthe
 
 ```JavaScript
 adapter.use(myMiddleware);
-adapter.use(async onTurn(context, next) {
-    if(context.request.text === "ping"){
+adapter.use({async onTurn(context, next) {
+    if(context.activity.text === "ping"){
         context.sendActivity("pong");
         return;
     }
