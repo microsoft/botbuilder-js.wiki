@@ -78,17 +78,15 @@ adapter.use(qna);
 This will only call QnA Maker after all of your bots main logic runs and only if nothing else in your bot has replied to the user.  For even more control over how and when QnA Maker is called, you can call `qna.answer()` directly from within your bots logic instead of installing it as a piece of middleware:
 
 ```JavaScript
-// Listen for incoming requests 
+// Listen for incoming activity 
 server.post('/api/messages', (req, res) => {
-    // Route received request to adapter for processing
+    // Route received activity to adapter for processing
     adapter.processActivity(req, res, async (context) => {
         if (context.activity.type === 'message') {
-            await qna.answer(context).then((handled) => {
+            var handled = await qna.answer(context)
                 if (!handled) {
                     await context.sendActivity(`I'm sorry. I didn't understand.`);
                 }
-            });
-    
         }
     });
 });
