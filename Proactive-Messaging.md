@@ -15,24 +15,23 @@ const { MemoryStorage } = require('botbuilder');
 
 const storage = new MemoryStorage();
 
-// Listen for incoming requests 
+// Listen for incoming activity 
 server.post('/api/messages', (req, res) => {
-    // Route received request to adapter for processing
-    adapter.processRequest(req, res, (context) => {
-        if (context.request.type === 'message') {
-            const utterances = (context.request.text || '').trim().toLowerCase()
+    // Route received activity to adapter for processing
+    adapter.processActivity(req, res, async (context) => {
+        if (context.activity.type === 'message') {
+            const utterances = (context.activity.text || '').trim().toLowerCase()
             if (utterances === 'subscribe') {
-                const reference = context.request;
+                const reference = context.activity;
                 const userId = reference.id;
                 const changes = {};
                 changes['reference/' + userId] = reference;
-                return storage.write(changes)
-                    .then(() => subscribeUser(userId))
-                    .then(() => {
-                        return context.sendActivity(`Thank You! We will message you shortly.`);
-                    });
+                await storage.write(changes)
+                await subscribeUser(userId)
+                await context.sendActivity(`Thank You! We will message you shortly.`);
+               
             } else{
-                return context.sendActivity("Say 'subscribe'");
+                await context.sendActivity("Say 'subscribe'");
             }
     
         }
@@ -45,7 +44,7 @@ The snippet uses a simple [MemoryStorage](/botbuilder/classes/botbuilder.memorys
 The `subscribeUser()` function is what sets up the actual subscription so lets take a look at a very simple implementation that starts a 2 second timer and proactively messages the user once the timer elapses:
 
 ```JavaScript
-function subscribeUser(userId) {
+async function subscribeUser(userId) {
     setTimeout(() => {
         createContextForUser(userId, (context) => {
             context.sendActivity("You have been notified");
@@ -53,11 +52,11 @@ function subscribeUser(userId) {
     }, 2000);
 }
 
-function createContextForUser(userId, callback) {
+async function createContextForUser(userId, callback) {
     const referenceKey = 'reference/' + userId;
-    return storage.read([referenceKey])
-        .then((rows) => rows[referenceKey])
-        .then((reference) => callback(adapter.createContext(reference)) )
+    var rows = await storage.read([referenceKey])
+    var reference = await rows[referenceKey]
+    await callback(adapter.createContext(reference))
           
 }
 ```
