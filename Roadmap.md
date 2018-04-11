@@ -15,25 +15,31 @@ Legend of annotations:
 - Refine & stabilize based on feedback
 - Final docs & UA content
 - Integration tests
+- TIMEX (Python SDK)
 
 ## April 2018 (M3: v3 to v4 migration, new functionality and API freeze)
-- TIMEX (Python SDK)
-- LUIS, QnA client (Python)
-- Finalize intent & entity recognizers
-- V3 -> V4 migration helpers
-- V4 conceptual SDK docs
-- Final APIs
+- :runner: V3 -> V4 migration helpers 
+- :runner: V3 -> v4 migration docs
+- :runner: V4 conceptual SDK docs
+- V4 samples
+- :runner: Finalize intent & entity recognizers
+- :runner: Final APIs, bug fixes and polish
+- :runner: Dialogs in C#
+- :triangular_flag_on_post: LUIS, QnA client (Python)
 
 ## March 2018 (M2: Securing the architecture)
-- :runner: Factored code to match desired architecture
-- :runner: Finalize context
-- :runner: Python SDK (Feature parity with 2/9 C# and Node feature set)
-- :muscle: Java SDK (Feature parity with 2/9 C# and Node feature set)
+- [x] Publish Java packages
 - :runner: Finalize specs for Intent & Entity format, (:triangular_flag_on_post:) Analytics 
-- :runner: Support for Invoke activity
-- :runner: Finalize state
-- Async-await for Python SDK
-- :runner: TIMEX (C# and JS SDK)
+- :runner: Support for Invoke activity - C#
+- :muscle: Datetime, choice prompts in C#
+- [x] Finalize state
+- [x] Support for Invoke activity - JS
+- [x] Java SDK (Feature parity with 2/9 C# and Node feature set)
+- [x] Factored code to match desired architecture
+- [x] Finalize context
+- [x] Python SDK (Feature parity with 2/9 C# and Node feature set)
+- [x] Async-await for Python SDK
+- [x] TIMEX (C# and JS SDK)
 
 ## February 2018 (M1: Public GitHub repos)
 - [x] Connector + adapter
