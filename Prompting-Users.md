@@ -122,16 +122,19 @@ server.post('/api/messages', (req, res) => {
                 await agePrompt.prompt(context, `Hi. How old are you?`);
             } else {
                 // Attempt to recognize the users response
-                await agePrompt.recognize(context).then( async (age) => {
-                     if (age !== undefined) {
-                          // Save their answer
-                          state.age = age;
-                          state.prompt = undefined;
-                          await context.sendActivity(`An old soul I see :)`);
-                     } else {
-                          await agePrompt.prompt(`I'm sorry I didn't understand. Please enter an age between 1 and 100.`);
-                     }
-                });
+                var age = await agePrompt.recognize(context)
+                try{
+                    if (age !== undefined) {
+                        // Save their answer
+                        state.age = age;
+                        state.prompt = undefined;
+                        await context.sendActivity(`An old soul I see :)`);
+                    }else {
+                        await agePrompt.prompt(`I'm sorry I didn't understand. Please enter an age between 1 and 100.`);
+                   }
+                } catch(err){
+                    console.log('Error', err)
+                }
             }
         }
     });
