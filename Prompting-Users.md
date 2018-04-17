@@ -130,7 +130,7 @@ server.post('/api/messages', (req, res) => {
                         state.prompt = undefined;
                         await context.sendActivity(`An old soul I see :)`);
                     }else {
-                        await agePrompt.prompt(`I'm sorry I didn't understand. Please enter an age between 1 and 100.`);
+                        await agePrompt.prompt(context, `I'm sorry I didn't understand. Please enter an age between 1 and 100.`);
                    }
                 } catch(err){
                     console.log('Error', err)
