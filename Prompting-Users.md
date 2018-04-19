@@ -101,7 +101,7 @@ The `botbuilder-prompts` package provides a number of helper functions to assist
 
 Add the botbuilder-prompts package:
 ```JavaScript
-npm install --save botbuilder@preview
+npm install --save botbuilder-prompts@preview
 ```
 
 ```JavaScript
