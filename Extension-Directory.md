@@ -10,35 +10,35 @@ The Bot Builder SDK takes a layered approach to bot development. A small core pr
 
 ## Conversation
 
-- [botbuilder-ai](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-ai/classes/botbuilder_ai.qnamaker.md) - Contains a class for calling the QnA Maker service.
-- [botbuilder-toybox-dialogs](https://github.com/Stevenic/botbuilder-toybox/wiki/Dialogs) - Adds a simple dialog based system for managing a bots conversations.
-- [botbuilder-toybox-prompts](https://github.com/Stevenic/botbuilder-toybox/wiki/Prompts) - Lightweight prompt library for asking the user questions.
+- [botbuilder-ai](https://www.npmjs.com/package/botbuilder-ai) - Contains a class for calling the QnA Maker service.
+- [botbuilder-dialogs](https://www.npmjs.com/package/botbuilder-dialogs) - A simple dialog based system for managing a bots conversations.
+- [botbuilder-prompts](https://www.npmjs.com/package/botbuilder-prompts) - Lightweight prompt library for asking the user questions.
 - [promptly-js](https://github.com/cmayomsft/promptly-js) - A conversation modelling library for building bots with Bot Builder SDK V4.
 - [Topical](https://github.com/billba/topical) - A framework for modeling conversations using the Topics pattern.
 
 ## Language Generation
 
 ## Language Translation
+- [botbuilder-ai](https://www.npmjs.com/package/botbuilder-ai) - Contains classes for doing machine translation.
 - [botbuilder-translate](https://www.npmjs.com/package/botbuilder-translate) - A piece of middleware that will automatically translate incoming and outgoing messages. The developer has the ability to provide their own conversation logic for managing the users switching of language. 
 
 ## Language Understanding
 
-- [botbuilder-ai](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-ai/classes/botbuilder_ai.luisrecognizer.md) - Contains an intent recognizer for calling the LUIS service.
+- [botbuilder-ai](https://www.npmjs.com/package/botbuilder-ai) - Contains an intent recognizer for calling the LUIS service.
 - [@microsoft/recognizers-text-suite](https://github.com/Microsoft/Recognizers-Text) - A suite of entity recognizers which can be used to recognizes things like dates and numbers in a users reply to a prompt.
 
 ## Memory 
 
-- [botbuilder-azure](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-azure/README.md) - Contains classes for persisting a bots state to Azure services like Table Storage.
-
+- [botbuilder-azure](https://www.npmjs.com/package/botbuilder-ai) - Contains classes for persisting a bots state to Azure services like Table Storage, Blob Storage, and CosmosDB.
+- [botbuilder-toybox-memories](https://www.npmjs.com/package/botbuilder-toybox-memories) - A forward thinking state management system for bots.
 
 ## Middleware
 
 - [botbuilder-filter](https://github.com/ryanvolum/botbuilder-filter) - A BotBuilder v4 extension for filtering middleware using a developer-defined predicate.
 - [botbuilder-timeoutwarning-middleware](https://www.npmjs.com/package/botbuilder-timeoutwarning-middleware) - Monitors incoming request to make sure they're not taking longer then 10 seconds and logs a warning if they are.
-- [botbuilder-toybox-middleware](https://github.com/Stevenic/botbuilder-toybox/wiki/Middleware) - A collection of useful middleware for your bot.
-
+- [botbuilder-toybox-extensions](https://www.npmjs.com/package/botbuilder-toybox-extensions) - A collection of useful middleware for your bot.
 
 ## Other
 
-- [botbuilder-ai](https://github.com/Microsoft/botbuilder-js/tree/master/doc/botbuilder-ai) - Contains classes for calling Microsoft services like Bing Search and the Translator Text API.
+- [botbuilder-toybox-extensions](https://www.npmjs.com/package/botbuilder-toybox-extensions) - Contains classes for formatting non-message activities like "typing", "event", "delay", "endOfConversatiuon", etc.
 
