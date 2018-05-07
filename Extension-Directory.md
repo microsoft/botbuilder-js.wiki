@@ -13,6 +13,7 @@ The Bot Builder SDK takes a layered approach to bot development. A small core pr
 - [botbuilder-ai](https://www.npmjs.com/package/botbuilder-ai) - Contains a class for calling the QnA Maker service.
 - [botbuilder-dialogs](https://www.npmjs.com/package/botbuilder-dialogs) - A simple dialog based system for managing a bots conversations.
 - [botbuilder-prompts](https://www.npmjs.com/package/botbuilder-prompts) - Lightweight prompt library for asking the user questions.
+- [botbuilder-toybox-controls](https://www.npmjs.com/package/botbuilder-toybox-controls) - A collection of controls designed to simplify building bots.
 - [promptly-js](https://github.com/cmayomsft/promptly-js) - A conversation modelling library for building bots with Bot Builder SDK V4.
 - [Topical](https://github.com/billba/topical) - A framework for modeling conversations using the Topics pattern.
 
