@@ -8,7 +8,6 @@
 - [Extension Directory](Extension-Directory)
 
 ### Bot Building Basics
-- [Overview](Overview)
 - [Cards and Attachments](Sending-Cards-and-Attachments)
 - [Prompting Users](Prompting-Users)
 - [LUIS and QnA Maker](Using-LUIS-and-QnA-Maker)
