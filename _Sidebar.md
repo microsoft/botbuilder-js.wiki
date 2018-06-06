@@ -7,13 +7,6 @@
 - [Contribution Guidelines](Contribution-Guidelines)
 - [Extension Directory](Extension-Directory)
 
-### Bot Building Basics
-- [Cards and Attachments](Sending-Cards-and-Attachments)
-- [Prompting Users](Prompting-Users)
-- [LUIS and QnA Maker](Using-LUIS-and-QnA-Maker)
-- [Proactive Messaging](Proactive-Messaging)
-- [Creating Middleware](Creating-Middleware)
-
 ### Reference Docs
 - [botbuilder](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder/README.md)
 - [botbuilder-services](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-services/README.md)
