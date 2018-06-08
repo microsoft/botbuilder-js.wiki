@@ -2,18 +2,19 @@
 
 ## Bot Builder JS
 - [Home](Home)
-- [Getting Started](Home#getting-started)
+- [Getting Started](https://docs.microsoft.com/en-us/azure/bot-service/javascript/bot-builder-javascript-quickstart?view=azure-bot-service-4.0)
+- [Preview Documentation](https://docs.microsoft.com/en-us/azure/bot-service/?view=azure-bot-service-4.0)
 - [Building the SDK](Building-the-SDK)
 - [Contribution Guidelines](Contribution-Guidelines)
 - [Extension Directory](Extension-Directory)
 
 ### Reference Docs
-- [botbuilder](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder/README.md)
-- [botbuilder-services](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-services/README.md)
-- [botbuilder-ai](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-ai/README.md)
-- [botbuilder-azure](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-azure/README.md)
-- [botbuilder-choices](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-choices/README.md)
-- [botbuilder-node](https://github.com/Microsoft/botbuilder-js/blob/master/doc/botbuilder-node/README.md)
+- [botbuilder](https://docs.microsoft.com/en-us/javascript/api/botbuilder/)
+- [botbuilder-ai](https://docs.microsoft.com/en-us/javascript/api/botbuilder-ai/)
+- [botbuilder-azure](https://docs.microsoft.com/en-us/javascript/api/botbuilder-azure/)
+- [botbuilder-choices](https://docs.microsoft.com/en-us/javascript/api/botbuilder-choices/)
+- [botbuilder-dialogs](https://docs.microsoft.com/en-us/javascript/api/botbuilder-dialogs/)
+- [botbuilder-prompts](https://docs.microsoft.com/en-us/javascript/api/botbuilder-prompts/)
 
 ### News
 - [Roadmap](Roadmap)
