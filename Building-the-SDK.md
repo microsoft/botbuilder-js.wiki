@@ -1,5 +1,5 @@
 
-In order to build the SDK, ensure that you have [Git](https://git-scm.com/downloads) and [Node.js](https://nodejs.org/en/) installed.
+In order to build the SDK, ensure that you have [Git](https://git-scm.com/downloads) and [Node.js](https://nodejs.org/en/) and installed.
 
 Clone a copy of the repo:
 
@@ -15,7 +15,7 @@ cd botbuilder-js
 
 Install [Lerna](https://lernajs.io/) and dev dependencies:
 ```bash
-npm install --global lerna nyc mocha
+npm install --global lerna nyc mocha typescript
 cd tools
 npm install
 cd ..
