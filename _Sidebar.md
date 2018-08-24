@@ -12,9 +12,7 @@
 - [botbuilder](https://docs.microsoft.com/en-us/javascript/api/botbuilder/)
 - [botbuilder-ai](https://docs.microsoft.com/en-us/javascript/api/botbuilder-ai/)
 - [botbuilder-azure](https://docs.microsoft.com/en-us/javascript/api/botbuilder-azure/)
-- [botbuilder-choices](https://docs.microsoft.com/en-us/javascript/api/botbuilder-choices/)
 - [botbuilder-dialogs](https://docs.microsoft.com/en-us/javascript/api/botbuilder-dialogs/)
-- [botbuilder-prompts](https://docs.microsoft.com/en-us/javascript/api/botbuilder-prompts/)
 
 ### News
 - [Roadmap](Roadmap)
