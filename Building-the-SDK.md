@@ -1,6 +1,14 @@
 
-In order to build the SDK, ensure that you have [Git](https://git-scm.com/downloads) and [Node.js](https://nodejs.org/en/) and installed.
+# Build and Run Bot Builder SDK
+If you want to understand how the Bot Builder SDK works or want to debug an issue, you'll want to get the source, build it, and use it locally with a bot project.
 
+## Prerequisites
+- [Git](https://git-scm.com/downloads) 
+- [Node.js](https://nodejs.org/en/)
+- [Lerna](https://lernajs.io/)
+- Your favoriate code-editor we recommend [VS Code](https://code.visualstudio.com/)
+
+## Clone
 Clone a copy of the repo:
 
 ```bash
@@ -13,6 +21,7 @@ Change to the SDK's directory:
 cd botbuilder-js
 ```
 
+## Build and test locally
 Install [Lerna](https://lernajs.io/) and dev dependencies:
 ```bash
 npm install --global lerna@3.2.1 nyc mocha typescript@2.7.2

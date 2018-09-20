@@ -10,6 +10,17 @@ Legend of annotations:
 | :muscle: | stretch goal |
 | :triangular_flag_on_post: | postponed |
 
+## December 2018 (4.2.x) 
+- Migration from V3 to V4 (GA)
+- Improve dialog abstractions
+- Docs, samples and UA content
+
+## November 2018 (4.1.x) 
+- Improve middleware configuration and performance
+- Migration from V3 to V4 (Preview)
+- Integrated App Insights support
+- :runner: Final docs, samples and UA content
+
 ## September 2018 (Stable release) 
 - :runner: Final docs, samples and UA content
 - :runner: Stabilization, bug fixes

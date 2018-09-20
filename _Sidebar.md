@@ -1,12 +1,18 @@
 ![BotBuilder](https://docs.microsoft.com/en-us/azure/media/index/bot-service.svg)
 
-## Bot Builder JS
+## Bot Builder JavaScript
 - [Home](Home)
+- [docs](https://docs.microsoft.com/en-us/azure/bot-service/?view=azure-bot-service-4.0)
 - [Getting Started](https://docs.microsoft.com/en-us/azure/bot-service/javascript/bot-builder-javascript-quickstart?view=azure-bot-service-4.0)
-- [Preview Documentation](https://docs.microsoft.com/en-us/azure/bot-service/?view=azure-bot-service-4.0)
 - [Building the SDK](Building-the-SDK)
-- [Contribution Guidelines](Contribution-Guidelines)
-- [Extension Directory](Extension-Directory)
+- [Roadmap](Roadmap)
+- [Releases](https://github.com/Microsoft/botbuilder-js/releases)
+
+## Contributing
+- [How to Contribute](How-to-Contribute)
+- [Submiting Bugs and Suggestions](Submitting-Bugs-and-Suggestions)
+- [Feedback Channels and asking questions](Feedback-Channels)
+- [Conrtibutor License Agreement](Contributer-License-Agreement)
 
 ### Reference Docs
 - [botbuilder](https://docs.microsoft.com/en-us/javascript/api/botbuilder/)
@@ -14,12 +20,8 @@
 - [botbuilder-azure](https://docs.microsoft.com/en-us/javascript/api/botbuilder-azure/)
 - [botbuilder-dialogs](https://docs.microsoft.com/en-us/javascript/api/botbuilder-dialogs/)
 
-### News
-- [Roadmap](Roadmap)
-- [Releases](https://github.com/Microsoft/botbuilder-js/releases)
-
 ### Other Languages
-- [botbuilder-dotnet](https://github.com/Microsoft/botbuilder-dotnet)
+- [botbuilder-js](https://github.com/Microsoft/botbuilder-js)
 - [botbuilder-python](https://github.com/Microsoft/botbuilder-python)
 - [botbuilder-java](https://github.com/Microsoft/botbuilder-java)
 
