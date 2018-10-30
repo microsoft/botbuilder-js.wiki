@@ -6,7 +6,7 @@
 - [Getting Started](https://docs.microsoft.com/en-us/azure/bot-service/javascript/bot-builder-javascript-quickstart?view=azure-bot-service-4.0)
 - [Building the SDK](Building-the-SDK)
 - [Roadmap](Roadmap)
-- [Releases](https://github.com/Microsoft/botbuilder-js/releases)
+- [Release notes](ReleaseNotes)  /  [Releases](https://github.com/Microsoft/botbuilder-js/releases)
 
 ## Contributing
 - [How to Contribute](How-to-Contribute)
