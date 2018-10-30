@@ -1,6 +1,6 @@
 
 # Change Log
-This page provdie a detailed list of all pull requests that went into a given release 
+This page provides a detailed list of all pull requests that went into a given release 
 
 ## v4.1.0:
 Detailed merged pull-requests that went into 4.1.0
