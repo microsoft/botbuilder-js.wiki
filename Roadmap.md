@@ -23,7 +23,7 @@ Legend of annotations:
 
 ## September 2018 (Stable release) 
 - :runner: Final docs, samples and UA content
-- :runner: Stabilization, bug fixes
+- :triangular_flag_on_post: Stabilization, bug fixes
 
 ## August 2018
 - :triangular_flag_on_post: Regression tests across Java/ Python
