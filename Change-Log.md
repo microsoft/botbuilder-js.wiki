@@ -2,7 +2,53 @@
 # Change Log
 This page provides a detailed list of all pull requests that went into a given release 
 
-## v4.1.0:
+## V4.2.0 
+
+## Monitoring, Telemetry and Analytics
+- Add AppInsights package into build publish step [[PR 688]](https://github.com/Microsoft/botbuilder-js/pull/688)
+- Add user agent header to LUIS [[PR 677]](https://github.com/Microsoft/botbuilder-js/pull/677)
+- Add BotTelemetry instrumentation and utilities [[PR 662]](https://github.com/Microsoft/botbuilder-js/pull/662)
+- Fix require of cls-hooked [[PR 689]](https://github.com/Microsoft/botbuilder-js/pull/689)
+- Add console.error for async TranscriptLogger.logActivity() impl in TranscriptLoggerMiddleware [[PR 669]](https://github.com/Microsoft/botbuilder-js/pull/669)
+
+> note breaking change 
+- [Breaking Change] change PagedResult and TranscriptInfo to interfaces [[PR 664]](https://github.com/Microsoft/botbuilder-js/pull/664)
+
+## Language (LUIS, Recognizers, QnA)
+- QnAMaker - Add getAnswers(), fix options in constructor, add metadata, create queryQnaMakerService() [[PR 683]](https://github.com/Microsoft/botbuilder-js/pull/683)
+- Role instead of entity type as property name in composites. [[PR 622]](https://github.com/Microsoft/botbuilder-js/pull/622)
+
+## Prompts and Dialogs
+- Fix confirm prompt when invalid locale used with number selection [[PR 654]](https://github.com/Microsoft/botbuilder-js/pull/654)
+- ActivityPrompt wasn't using retryPrompt if specified. [[PR 673]](https://github.com/Microsoft/botbuilder-js/pull/673)
+
+## State and Storage
+- Add overloads to BotStatePropertyAccessor.get() [[PR 647]](https://github.com/Microsoft/botbuilder-js/pull/647)
+- Clear state fix [[PR 636]](https://github.com/Microsoft/botbuilder-js/pull/636)
+- Correct NO_KEY messages in State classes for issue #610 [[PR 631]](https://github.com/Microsoft/botbuilder-js/pull/631)
+- Added BotState.delete() method and tests [[PR 679]](https://github.com/Microsoft/botbuilder-js/pull/679)
+
+## Connectors and Adapters
+- Update model_fixes.js to set CardAction.channelData as an optional property [[PR 659]](https://github.com/Microsoft/botbuilder-js/pull/659)
+- Updates to validate emulator JWT tokens from US Gov [[PR 638]](https://github.com/Microsoft/botbuilder-js/pull/638)
+- Update swagger to 10/30 snapshot [[PR 601]](https://github.com/Microsoft/botbuilder-js/pull/601)
+- Add getReplyConversationReference [[PR 657]](https://github.com/Microsoft/botbuilder-js/pull/657)
+
+## Engineering (Build, Automation, Tests)
+- Improve swagger-generation process for bf-connector & bf-schema libraries [[PR 666]](https://github.com/Microsoft/botbuilder-js/pull/666)
+- Lock internal dependencies to patch version [[PR 656]](https://github.com/Microsoft/botbuilder-js/pull/656)
+- Fixes #640 - Use of deprecated methods causing Warnings during build [[PR 653]](https://github.com/Microsoft/botbuilder-js/pull/653)
+- Pin ms-rest-js and ms-rest-azure-js in botframework-connector and botframework-schema [[PR 644]](https://github.com/Microsoft/botbuilder-js/pull/644)
+- Add channelService to endpoint service of bot configuration file [[PR 633]](https://github.com/Microsoft/botbuilder-js/pull/633)
+- Mime: Update to 1.4.1 for security vulnerability [[PR 616]](https://github.com/Microsoft/botbuilder-js/pull/616)
+- Fix auth tests that were using expired tokens [[PR 650]](https://github.com/Microsoft/botbuilder-js/pull/650)
+- Remove request dependency from botframework-connector library [[PR 619]](https://github.com/Microsoft/botbuilder-js/pull/619)
+
+## General
+- Add await to showTypingMiddleware call to sendActivity [[PR 672]](https://github.com/Microsoft/botbuilder-js/pull/672)
+- Correct improper use of await in function declarations [[PR 617]](https://github.com/Microsoft/botbuilder-js/pull/617)
+
+## V4.1.0
 Detailed merged pull-requests that went into 4.1.0
 
 ### Storage providers 
