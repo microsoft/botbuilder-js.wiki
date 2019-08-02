@@ -6,7 +6,10 @@ If you want to understand how the Bot Builder SDK works or want to debug an issu
 - [Git](https://git-scm.com/downloads) 
 - [Node.js](https://nodejs.org/en/)
 - [Lerna](https://lernajs.io/)
-- Your favoriate code-editor we recommend [VS Code](https://code.visualstudio.com/)
+- [Nyc](https://www.npmjs.com/package/nyc)
+- [Mocha](https://www.npmjs.com/package/mocha)
+- [TypeScript](https://www.typescriptlang.org/)
+- Your favorite code-editor for example [VS Code](https://code.visualstudio.com/)
 
 ## Clone
 Clone a copy of the repo:
@@ -22,33 +25,13 @@ cd botbuilder-js
 ```
 
 ## Build and test locally
-Install [Lerna](https://lernajs.io/) and dev dependencies:
+First, install the prerequisites...
 ```bash
-npm install --global lerna@3.2.1 nyc mocha typescript@2.7.2
-cd tools
-npm install
-cd ..
+npm install --global lerna nyc mocha typescript@2.7.2
 ```
-
-Run lerna bootstrap, this will link all the SDK packages locally so you can easily debug:
-
+And now you can build and run the unit tests...
 ```bash
-lerna bootstrap --hoist
-```
-
-Verify your installation, this will build, run all the tests and give you a coverage report:
-
-```bash
-npm test
-```
-
-You can also use lerna to run the various scripts across all the SDK packages:
-
-```
-lerna run build       # Build all of the SDK packages.
-lerna run clean       # Delete all built files for SDK packages.
-lerna run test        # Execute all unit tests for SDK packages.
-lerna run build-docs  # Generate all documentation for SDK packages.    
+npm run test
 ```
 
 The `prep-test.cmd` command is run to install test keys and start the [Azure Storage Emulator](https://docs.microsoft.com/en-us/azure/storage/common/storage-use-emulator) if its installed. Any unit tests needing test keys or the storage emulator are designed to be skipped if their dependencies are missing so most developers won't need to worry about running this command. 
