@@ -27,8 +27,10 @@ cd botbuilder-js
 ## Build and test locally
 First, install the prerequisites...
 ```bash
-npm install --global lerna nyc mocha typescript@2.7.2
+npm install
 ```
+This will also run the postinstall script (`lerna bootstrap --hoist`).
+
 And now you can build and run the unit tests...
 ```bash
 npm run test
