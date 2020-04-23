@@ -21,7 +21,7 @@
 - [botbuilder-dialogs](https://docs.microsoft.com/en-us/javascript/api/botbuilder-dialogs/)
 
 ### Other Languages
-- [botbuilder-js](https://github.com/Microsoft/botbuilder-js)
+- [botbuilder-dotnet](https://github.com/Microsoft/botbuilder-dotnet)
 - [botbuilder-python](https://github.com/Microsoft/botbuilder-python)
 - [botbuilder-java](https://github.com/Microsoft/botbuilder-java)
 
